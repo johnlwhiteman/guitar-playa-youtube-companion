@@ -322,6 +322,20 @@
   // ---------- UI ----------
   // Notes toolbar icons: one family of thin line icons on a 24×24 grid (same style as Lutefisk Book Editor).
   const NOTE_ICONS = {
+    list: "M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01",
+    panelr: "M5 3.5h14a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5zM15 3.5v17",
+    upload: "M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4",
+    fork: "M9 2v7a3 3 0 0 0 6 0V2M12 12v9M9.5 21h5",
+    metronome: "M9.5 3h5l4.5 18H5zM12 15.5l5-9M7.5 15.5h9",
+    help: "M12 2.5a9.5 9.5 0 1 0 0 19a9.5 9.5 0 1 0 0-19zM9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 2.5M12 17h.01",
+    close: "M18 6 6 18M6 6l12 12",
+    file: "M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8zM14 2.5V8h5.5M8.5 13h7M8.5 17h7M8.5 9h2",
+    sun: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+    moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",
+    auto: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 3v18",
+    tabsico: "M3 6h18M3 10h18M3 14h18M3 18h18M8 8v4M15 12v4",
+    eye: "M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z",
+    metro: "M9 3h6l4 18H5zM12 17l5-11M5 21h14",
     spark: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z",
     mic: "M9.5 2.5h5v11a2.5 2.5 0 0 1-5 0zM5.2 11.2a6.8 6.8 0 0 0 13.6 0M12 18v4M8.6 22h6.8",
     key: "M2.6 12a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0M11.8 12H22M18.6 12v4M21.8 12v3.2",
@@ -360,7 +374,7 @@
     image: "M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01",
     sup: "M4 7l8 10M12 7L4 17M16 4.5a1.8 1.8 0 1 1 3.4 .8L16 9h4",
     sub: "M4 7l8 10M12 7L4 17M16 14.5a1.8 1.8 0 1 1 3.4 .8L16 19h4",
-    chords: "M6 3h12M6 3v18M10 3v18M14 3v18M18 3v18M6 8h12M6 13h12M6 18h12M10 10.5h.01M14 15.5h.01M18 10.5h.01",
+    chords: "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 9h14M5 15h14M10 3v18M14 3v18",
     draw: "M3 17c3-6 6 2 9-3s4-7 6-5-2 7 2 7 2-2 3-3M14.5 3.5l3 3",
     loop: "M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3",
     upload: "M12 21V9M7 14l5-5 5 5M5 9V3h14v6",
@@ -371,7 +385,7 @@
     eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
     download: "M12 3v12M7 10l5 5 5-5M5 15v6h14v-6",
     chevron: "M6 9l6 6 6-6",
-    scales: "M3 6h18M3 10h18M3 14h18M3 18h18M7 4v16M12 4v16M17 4v16M9.5 8h.01M14.5 12h.01M9.5 16h.01",
+    scales: "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0zM21 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z",
     song: "M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
     chord: "M5 4h14M5 4v16M9.7 4v16M14.3 4v16M19 4v16M5 9h14M5 14h14M5 19h14M9.7 11.5h.01M14.3 16.5h.01M19 11.5h.01",
   };
@@ -742,6 +756,7 @@
     .expop { display:flex; flex-direction:column; gap:8px; padding:10px; min-width:220px; color:var(--text); }
     .expop .chk { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text); cursor:pointer; }
     .expop .exbtns { display:flex; gap:6px; }
+    .expop .chk.off { opacity:.45; cursor:default; }
     .lnpop { width:260px; }
     .lnpop .lbl { display:flex; flex-direction:column; gap:3px; font-size:11px; color:var(--muted); }
     .lnpop input { width:100%; }
@@ -756,6 +771,13 @@
     .live .chd { border-radius:3px; transition:background .15s; }
     .live .chd.hov { background:rgba(62,166,255,.22); }
     .live img.keysig { display:inline-block; height:calc(var(--edfs, 13px) * 3.4); width:auto; vertical-align:middle; margin-left:1.2em; pointer-events:auto; user-select:none; }
+    /* after "Key: C Major": the key's seven notes, as text in the chords' font and size */
+    .live .keynotes { user-select:none; }
+    /* Lyrics Only: these stay in the page, just not shown */
+    #notesWin.lyrmode .live .nly, #notesWin.lyrmode .live .ich, #notesWin.lyrmode .live .keynotes, #notesWin.lyrmode #edInk { display:none; }
+    .ntools .lyrbtn { width:auto; padding:0 10px; font-size:12px; font-weight:500; }
+    .ntools .lyrbtn.on { background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+    .live .keynotes::after { content:attr(data-notes); margin-left:1.5em; font-weight:700; font-size:var(--chfs, 14px); letter-spacing:var(--chls, 0px); }
     :host([data-theme="dark"]) .live img.keysig { filter:invert(.9); }
     .chpop { position:fixed; z-index:2147483647; padding:8px 10px 6px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px;
       box-shadow:0 6px 22px rgba(0,0,0,.35); pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s; text-align:center; }
@@ -785,6 +807,8 @@
     .live.pc-orange, .live.pc-orange .ln { color:#ef7d00; } .live.pc-purple, .live.pc-purple .ln { color:#9c3bc0; } .live.pc-gray, .live.pc-gray .ln { color:#8a8a8a; }
     .sw-fc-red { background:#e53935; } .sw-fc-blue { background:#1e88e5; } .sw-fc-green { background:#2e9d44; } .sw-fc-orange { background:#ef7d00; } .sw-fc-purple { background:#9c3bc0; } .sw-fc-gray { background:#8a8a8a; }
     .ntools .capsel { height:26px; font-size:12px; padding:0 4px; width:86px; }
+    .ntools .tunsel { width:118px; }
+    .ntools .keysel { width:96px; }
     .ntools .secsel { height:26px; font-size:12px; padding:0 4px; width:92px; }
     .ntools .ffam, .ntools .fsize { height:26px; margin:0 2px; font-size:12px; padding:0 4px; }
     .ntools .ffam { width:122px; } .ntools .fsize { width:62px; }
@@ -888,15 +912,16 @@
     /* the fretboard fills the width, so its right edge lines up with the buttons above it and with Close below */
     .scneck > svg { width:100%; height:auto; min-width:560px; }
     /* the key signature beside the pattern rows */
-    .scrows { display:flex; align-items:center; gap:12px; }
+    .scrows { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; } /* the key box goes under the rows when there's no room beside them */
     .scrowsl { flex:none; min-width:0; display:flex; flex-direction:column; gap:6px; }
-    .sckey { flex:none; display:flex; align-items:center; gap:8px; padding:2px 10px 2px 6px; border:none; border-radius:6px; background:#fff; color:#222; }
+    .sckey { flex:none; display:flex; align-items:center; gap:6px; padding:2px 8px 2px 4px; border:none; border-radius:6px; background:#fff; color:#222; }
     .sckey:empty { display:none; }
-    .sckey img { height:52px; width:auto; display:block; }
+    .sckey img { height:46px; width:auto; display:block; }
 
-    .sckey .sk-t { display:flex; flex-direction:column; font-size:11.5px; line-height:1.35; white-space:nowrap; }
+    .sckey .sk-t { display:flex; flex-direction:column; font-size:11px; line-height:1.35; white-space:nowrap; }
     .sckey .sk-t b { color:#111; font-size:12px; }
     .sckey .sk-t span { color:#666; }
+    .sckey .sk-t .sk-n { color:#222; font-weight:600; letter-spacing:.02em; }
     .staff .st-lab { font:600 11px Roboto, Arial, sans-serif; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:6px 0 1px 2px; }
     .staff .st-lab:first-child { margin-top:0; }
     .scwrap { display:flex; min-height:0; flex:1; overflow:hidden; }
@@ -1005,7 +1030,7 @@
     .chcard:hover { border-color:var(--border); }
     .chcard.on { border-color:var(--accent); background:var(--item, var(--btn)); color:inherit; }
     .chcard { position:relative; cursor:pointer; }
-    .chcard .chlab { font-size:10.5px; color:var(--muted); min-height:13px; }
+    .chcard .chlab { font-size:10.5px; color:var(--muted); min-height:13px; max-width:76px; text-align:center; line-height:1.25; }
     .chcard .chpen { position:absolute; bottom:3px; right:3px; width:22px; height:22px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; background:var(--btn); border:1px solid var(--border); color:var(--muted); }
     .chcard .chpen:hover { color:var(--text); background:var(--btn-h); }
     .chacts { display:flex; gap:6px; flex-wrap:wrap; }
@@ -1093,6 +1118,18 @@
     .lybody { padding:14px 16px; line-height:1.5; }
     .gkbody p { margin:4px 0; }
     .resetbtn { display:inline-flex; align-items:center; gap:5px; }
+    .ldpop { width:380px; display:flex; flex-direction:column; gap:8px; z-index:2147483647; }
+    .ldpop .sgrp { flex:none; }
+    .ldpop .sgrp button { flex:none; width:auto; height:24px; white-space:nowrap; padding:0 12px; border-radius:6px; color:var(--muted); font-size:12px; }
+    .ldpop .sgrp button:hover { background:var(--btn-h); color:var(--text); }
+    .ldpop .sgrp button.active { background:var(--bg); color:var(--accent); box-shadow:0 1px 2px rgba(0,0,0,.25); font-weight:600; }
+    .ldpop #ldGo { flex:none; width:auto; padding:0 16px; background:var(--accent); border-color:var(--accent); color:var(--accent-text); font-weight:600; }
+    .ldpop .ldrow { display:flex; align-items:center; gap:8px; }
+    .ldpop .ldl { width:52px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+    .ldpop .ldchk { gap:14px; padding-left:60px; }
+    .ldpop .ldchk.off { opacity:.45; }
+    .ldpop .ldnote { font-size:11.5px; line-height:1.4; color:var(--muted); }
+    .ldpop .exbtns { display:flex; }
     .rsbody { display:flex; flex-direction:column; gap:10px; padding:12px; }
     .rsopt { display:flex; align-items:flex-start; gap:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--item); }
     .rsopt p { margin:4px 0 0; font-size:12px; line-height:1.45; color:var(--muted); }
@@ -1114,6 +1151,10 @@
     #notesWin.noside .edside { display:none; }
     /* a narrow editor (to see more of the video): the tool buttons show just their icons, so they stay on one row */
     #notesWin { container:edwin / inline-size; }
+    /* maximized: fills the window; the size and place it had come back when you restore it */
+    #notesWin.max { left:8px !important; top:8px !important; width:calc(100vw - 16px) !important; height:calc(100vh - 16px) !important; resize:none; }
+    #notesWin.max .nhead { cursor:default; }
+    .nhead .nmax + .exit { margin-left:2px; }
     @container edwin (max-width: 760px) {
       .edtools .tabtool > span:not(.caret) { display:none; }
       .edtools .tabtool { padding-left:7px; padding-right:7px; }
@@ -1184,7 +1225,16 @@
     .cd-dot.root { fill:#ef5a4c; }
     .cd-fi { fill:var(--note-text); font:700 9px Roboto, Arial, sans-serif; text-anchor:middle; pointer-events:none; }
     .cd-fi.root { fill:#fff; }
-    .modal.shapemod { width:520px; }
+    .modal.shapemod { width:560px; }
+    /* Other Shapes: the most played shapes of the chord (3-note ones too); click one to use it */
+    .shalts { border-top:1px solid var(--line); padding:10px 12px; max-height:280px; overflow:auto; display:flex; flex-wrap:wrap; gap:8px; }
+    .shalts[hidden] { display:none; }
+    .shalts .sha { display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 6px 5px; border:1px solid var(--border); border-radius:8px; background:var(--item); color:var(--text); cursor:pointer; width:96px; }
+    .shalts .sha:hover { border-color:var(--accent); }
+    .shalts .sha.on { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+    .shalts .sha small { font-size:10px; color:var(--muted); text-align:center; line-height:1.2; }
+    .shalts .sha .f { font:600 10.5px var(--mono); color:var(--strong); }
+    .shalts .none { color:var(--muted); font-size:12px; }
     .modal.linksmod { width:480px; }
     .tename { flex:1; min-width:120px; max-width:260px; height:28px; font-weight:600; }
     .telist { height:28px; max-width:180px; font-size:12px; }
@@ -1271,18 +1321,64 @@
     .capostr[hidden] { display:none; }
     .capostr button { min-width:20px; height:22px; padding:0 3px; font:600 11px var(--mono); color:var(--muted); background:transparent; border:none; border-radius:4px; }
     .capostr button.on { color:var(--strong); background:rgba(62,166,255,.18); }
+
+    /* ===== polish: one look for every window, toolbar and control ===== */
+    /* slim scrollbars in the theme's colours */
+    * { scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+    /* controls ease between states and show a clear ring when reached with the keyboard */
+    button, select, input, textarea { transition:background-color .12s, border-color .12s, color .12s, box-shadow .12s, opacity .12s; }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    select { cursor:pointer; }
+    select:hover { border-color:var(--hbtn-b); }
+    /* window headers and footers line up the same way everywhere */
+    .modal { border-radius:14px; }
+    .modal-head { min-height:46px; box-sizing:border-box; padding:8px 12px; letter-spacing:.01em; }
+    .modal-foot { min-height:48px; box-sizing:border-box; }
+    .modal-foot button { height:30px; padding:0 12px; display:inline-flex; align-items:center; gap:6px; }
+    /* pop-up menus and panels */
+    .npop button { border-radius:7px; }
+    /* toolbars: one height for buttons and lists */
+    .ntools button, .ntools select, .tebar button, .tebar select, .scbar select { height:28px; box-sizing:border-box; }
+    .tebar button { padding:0 10px; display:inline-flex; align-items:center; gap:4px; }
+    .tebar .tq { padding:0 8px; min-width:28px; justify-content:center; }
+    /* Lyrics Only: a pill that fills in when it's on */
+    .ntools .lyrbtn { height:26px; border:1px solid var(--border); border-radius:13px; background:transparent; color:var(--text); }
+    .ntools .lyrbtn:hover { background:var(--btn-h); }
+    .ntools .lyrbtn.on, .ntools .lyrbtn.on:hover { background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+    /* chord cards: the pencil in the top corner, so the shape's name below has the full width */
+    .chcard { padding:8px 6px 6px; border-width:1.5px; transition:border-color .12s, background-color .12s; }
+    .chcard .chpen { top:4px; bottom:auto; right:4px; width:20px; height:20px; border-radius:6px; opacity:.55; }
+    .chcard:hover .chpen, .chcard .chpen:focus-visible { opacity:1; }
+    .chcard .chlab { max-width:108px; margin-top:2px; }
+    /* icons: one thin outline style */
+    .ico { stroke-width:1.75; }
+    .panel .hico, .modal .hico, .nwin .hico, .lpop .hico, .npop .hico, .expop .hico { stroke-width:1.3; }
+    /* header buttons: no box, just the icon; a soft tint on hover */
+    .head .hbtn { width:25px; height:27px; border-radius:7px; background:transparent; border-color:transparent; color:var(--muted); }
+    .head .hbtn:hover { background:var(--btn-h); color:var(--strong); }
+    .head .hbtn.exit:hover { background:var(--red); border-color:var(--red); color:#fff; }
+    .head .hbtn.on, .head .hbtn[aria-pressed="true"] { color:var(--accent); }
+    /* Editor · Chords · Scales · Tabs: soft pills */
+    .now .notesbtn { gap:4px; padding:3px 7px; border-radius:7px; border-color:transparent; background:var(--item); color:var(--text); }
+    .now .notesbtn:hover { background:var(--btn-h); }
+    .now .notesbtn .ico { stroke-width:1.75; }
+    /* the editor's Chords · Scales · Tabs · Loops · Links · Guess: the same soft pills */
+    .edtools .tabtool { border-color:transparent; background:var(--item); }
+    .edtools .tabtool:hover { background:var(--btn-h); }
+    /* the Saved Videos, shape picker and help lists: gentle hover */
+    .shalts .sha { transition:border-color .12s, box-shadow .12s; }
   </style>
   <div class="panel">
     <div class="head">
       <img class="logo" alt="" src="data:image/png;base64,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" /><span class="title">Guitar Playa Companion</span>
-      <button class="hbtn" id="libBtn" title="Saved Videos"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M4.2 3 H10.2 M4.2 6 H10.2 M4.2 9 H10.2"/><circle cx="2" cy="3" r=".6" fill="currentColor" stroke="none"/><circle cx="2" cy="6" r=".6" fill="currentColor" stroke="none"/><circle cx="2" cy="9" r=".6" fill="currentColor" stroke="none"/></svg></button>
-      <button class="hbtn" id="impBtn" title="Import"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M6 7.7 V1.6 M3.6 4 L6 1.6 L8.4 4 M1.8 8.4 V10.3 H10.2 V8.4"/></svg></button>
-      <button class="hbtn" id="dlAll" title="Export"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M6 1.5 V7.6 M3.6 5.3 L6 7.7 L8.4 5.3 M1.8 8.4 V10.3 H10.2 V8.4"/></svg></button>
-      <button class="hbtn" id="tunerBtn" title="Tuner"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M4.3 1.2 V5.3 a1.7 1.7 0 0 0 3.4 0 V1.2 M6 7 V10.8 M4.8 10.8 H7.2"/></svg></button>
-      <button class="hbtn" id="metroShow" title="Metronome"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M4.4 1.6 H7.6 L10 10.6 H2 Z M6 8.2 L8.9 3.1"/></svg></button>
+      <button class="hbtn" id="libBtn" title="Saved Videos">${ic("list", 16)}</button>
+      <button class="hbtn" id="impBtn" title="Import">${ic("upload", 16)}</button>
+      <button class="hbtn" id="dlAll" title="Export">${ic("download", 16)}</button>
+      <button class="hbtn" id="tunerBtn" title="Tuner">${ic("fork", 16)}</button>
+      <button class="hbtn" id="metroShow" title="Metronome">${ic("metronome", 16)}</button>
       <button class="hbtn" id="themeBtn" title="Theme"></button>
-      <button class="hbtn" id="helpBtn" title="Help"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><circle cx="6" cy="6" r="4.9"/><path d="M4.55 4.75 a1.5 1.5 0 1 1 2.1 1.35 c-.45 .22 -.65 .55 -.65 1.05"/><circle cx="6" cy="8.8" r=".45" fill="currentColor" stroke="none"/></svg></button>
-      <button class="hbtn exit" id="close" title="Close"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3 L9 9 M9 3 L3 9"/></svg></button>
+      <button class="hbtn" id="helpBtn" title="Help">${ic("help", 16)}</button>
+      <button class="hbtn exit" id="close" title="Close">${ic("close", 16)}</button>
     </div>
     <div class="toast" id="toast"></div>
     <div class="body">
@@ -1293,11 +1389,11 @@
         <span id="nowTime">0:00.0</span>
         <span class="muted" id="durTime"></span>
         <span class="nowbtns">
-          <button class="notesbtn" id="notesBtn" title="Editor"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.5 H7.5 L9.5 3.5 V10.5 H3 Z M7.5 1.5 V3.5 H9.5 M4.6 5.6 H7.9 M4.6 7.3 H7.9 M4.6 9 H6.6"/></svg><span>Editor</span></button>
-          <button class="notesbtn" id="chordsBtn" title="Chords">${ic("chords", 12)}<span>Chords</span></button>
-          <button class="notesbtn" id="scalesBtn" title="Scales">${ic("scales", 12)}<span>Scales</span></button>
-          <button class="notesbtn" id="tabsBtn" title="Tabs"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1 2.5 H11 M1 4.8 H11 M1 7.1 H11 M1 9.4 H11" stroke-width="1.1"/><circle cx="4" cy="4.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="7.1" r="1.3" fill="currentColor" stroke="none"/></svg><span>Tabs</span></button>
-          <button class="notesbtn icononly" id="linksBtn" title="Links"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M5 7 L7 5 M4.6 5.4 L3.3 6.7 a1.8 1.8 0 0 0 2.5 2.5 L7.1 7.9 M7.4 6.6 L8.7 5.3 a1.8 1.8 0 0 0 -2.5 -2.5 L4.9 4.1"/></svg></button>
+          <button class="notesbtn" id="notesBtn" title="Editor">${ic("file", 13)}<span>Editor</span></button>
+          <button class="notesbtn" id="chordsBtn" title="Chords">${ic("chords", 13)}<span>Chords</span></button>
+          <button class="notesbtn" id="scalesBtn" title="Scales">${ic("scales", 13)}<span>Scales</span></button>
+          <button class="notesbtn" id="tabsBtn" title="Tabs">${ic("tabsico", 13)}<span>Tabs</span></button>
+          <button class="notesbtn icononly" id="linksBtn" title="Links">${ic("link", 13)}</button>
         </span>
       </div>
         <div class="loopbar" id="loopBar">
@@ -1439,9 +1535,10 @@
       <div class="modal-body"><div class="lib" id="lib"></div></div>
       <div class="modal-foot">
         <span class="muted grow" id="libStats"></span>
+        <button class="ico-btn" id="libDoc" title="Save or print as PDF, EPUB or text"><svg class="hico" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.5 H7.5 L9.5 3.5 V10.5 H3 Z M7.5 1.5 V3.5 H9.5 M4.6 5.6 H7.9 M4.6 7.3 H7.9 M4.6 9 H6.6"/></svg><span>PDF · EPUB · Text</span></button>
         <button class="ico-btn" id="libExport" title="Export"><svg class="hico" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M6 1.5 V7.6 M3.6 5.3 L6 7.7 L8.4 5.3 M1.8 8.4 V10.3 H10.2 V8.4"/></svg><span>Export</span></button>
         <button class="ico-btn" id="libImport" title="Import"><svg class="hico" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M6 7.7 V1.6 M3.6 4 L6 1.6 L8.4 4 M1.8 8.4 V10.3 H10.2 V8.4"/></svg><span>Import</span></button>
-        <input type="file" id="libFile" accept=".gpyc,.json,application/json" multiple hidden />
+        <input type="file" id="libFile" accept=".gpyc" multiple hidden />
       </div>
     </div>
   </div>
@@ -1480,7 +1577,7 @@
     </div>
   </div>
   <div class="nwin" id="notesWin" role="dialog" aria-label="Editor">
-    <div class="nhead" id="notesHead"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M3 1.5 H7.5 L9.5 3.5 V10.5 H3 Z M7.5 1.5 V3.5 H9.5 M4.6 5.6 H7.9 M4.6 7.3 H7.9 M4.6 9 H6.6"/></svg><span class="ntitle" id="notesTitle"></span><button class="hbtn exit" id="notesClose" title="Close"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3 L9 9 M9 3 L3 9"/></svg></button></div>
+    <div class="nhead" id="notesHead"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M3 1.5 H7.5 L9.5 3.5 V10.5 H3 Z M7.5 1.5 V3.5 H9.5 M4.6 5.6 H7.9 M4.6 7.3 H7.9 M4.6 9 H6.6"/></svg><span class="ntitle" id="notesTitle"></span><button class="hbtn nmax" id="notesMax" title="Maximize" aria-pressed="false"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"/></svg></button><button class="hbtn exit" id="notesClose" title="Close"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3 L9 9 M9 3 L3 9"/></svg></button></div>
     <div class="ntools mdtools" id="mdTools" role="toolbar" aria-label="Text">
       <button class="nb" data-md="undo" title="Undo">${ic("undo")}</button>
       <button class="nb" data-md="redo" title="Redo">${ic("redo")}</button>
@@ -1497,7 +1594,8 @@
       <button class="nb" id="edDraw" title="Draw">${ic("draw")}</button>
       <span class="tsep"></span>
       <button class="nb menu" data-menu="insert" title="Insert">${ic("plus")}<span class="caret">${ic("chevron", 10)}</span></button>
-      <button class="nb edsidebtn" id="edShapesOn" title="Hide Chord Shapes" aria-pressed="true"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><rect x="1.3" y="2" width="9.4" height="8" rx="1.2"/><path d="M7.6 2 V10"/><path class="ar" d="M8.6 4.8 L9.6 6 L8.6 7.2"/></svg></button>
+      <button class="nb lyrbtn" id="edLyrOnly" title="Lyrics Only: hide chords, tabs and the rest (they stay in the page)" aria-pressed="false">Lyrics Only</button>
+      <button class="nb edsidebtn" id="edShapesOn" title="Hide Chord Shapes" aria-pressed="true">${ic("panelr", 16)}</button>
     </div>
     <div class="drawbar" id="drawBar" role="toolbar" aria-label="Draw">
       ${[["pencil", "Pencil"], ["pen", "Pen"], ["quill", "Old ink pen"], ["marker", "Marker"], ["chalk", "Chalk"], ["smear", "Smear"], ["eraser", "Eraser"]].map(([t, n]) => `<button class="dtool" data-tool="${t}" title="${n}">${ic(t, 17)}</button>`).join("")}
@@ -1513,10 +1611,12 @@
     <div class="ntools edtools" id="notesTools" role="toolbar" aria-label="Song">
       <select id="edSections" class="secsel" title="Section"><option value="">Section</option>${["Intro", "Verse", "Pre-chorus", "Chorus", "Bridge", "Solo", "Interlude", "Outro"].map((x) => `<option value="${x}">${x}</option>`).join("")}</select>
       <div class="sgrp trgrp" role="group" aria-label="Transpose"><button id="edDown" class="arr" title="Transpose Down" aria-label="Transpose down a half step"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.6 L6 7.6 L9 4.6"/></svg></button><button id="edUp" class="arr" title="Transpose Up" aria-label="Transpose up a half step"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 7.4 L6 4.4 L9 7.4"/></svg></button></div>
-      <select id="edCapo" class="capsel" title="Capo"><option value="0">No Capo</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Capo ${i + 1}</option>`).join("")}</select>
+      <select id="edKey" class="capsel keysel" title="Key"></select>
+      <select id="edTuning" class="capsel tunsel" title="Tuning"></select>
+      <select id="edCapo" class="capsel" title="Capo"><option value="" hidden>Capo</option><option value="0">No Capo</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Capo ${i + 1}</option>`).join("")}</select>
       <button data-md="chords" class="tabtool" title="Chords">${ic("chords", 14)}<span>Chords</span></button>
       <button data-md="scales" class="tabtool" title="Scales">${ic("scales", 14)}<span>Scales</span></button>
-      <button data-md="tab" class="tabtool" title="Tabs"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M1 2.5 H11 M1 4.8 H11 M1 7.1 H11 M1 9.4 H11" stroke-width="1.1"/><circle cx="4" cy="4.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="7.1" r="1.3" fill="currentColor" stroke="none"/></svg><span>Tabs</span></button>
+      <button data-md="tab" class="tabtool" title="Tabs">${ic("tabsico", 14)}<span>Tabs</span></button>
       <button data-menu="loops" class="tabtool" title="Loops">${ic("loop", 14)}<span>Loops</span></button>
       <button data-md="links" class="tabtool" title="Links">${ic("link", 14)}<span>Links</span></button>
       <button data-menu="guess" class="tabtool" id="edLyrics" title="Guess" aria-haspopup="menu">${ic("spark", 14)}<span>Guess</span><span class="caret">${ic("chevron", 10)}</span></button>
@@ -1531,7 +1631,7 @@
   </div>
   <div class="modal-back top3" id="tabModal">
     <div class="modal tabed" role="dialog" aria-label="Tab editor">
-      <div class="modal-head"><svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M1 2.5 H11 M1 4.8 H11 M1 7.1 H11 M1 9.4 H11" stroke-width="1.1"/><circle cx="4" cy="4.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="7.1" r="1.3" fill="currentColor" stroke="none"/></svg><input type="text" id="teName" class="tename" placeholder="Untitled Tab" maxlength="60" spellcheck="false" title="Name" /><select id="teList" class="telist" title="My Tabs"></select><button id="teNew" title="New">New Tab</button><button id="teSave" title="Save">Save</button><button id="teDel" class="danger" title="Delete">Delete</button><span class="grow"></span><span id="teTitle" hidden></span><button class="hbtn exit" id="teClose" title="Close"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3 L9 9 M9 3 L3 9"/></svg></button></div>
+      <div class="modal-head">${ic("tabsico", 14)}<input type="text" id="teName" class="tename" placeholder="Untitled Tab" maxlength="60" spellcheck="false" title="Name" /><select id="teList" class="telist" title="My Tabs"></select><button id="teNew" title="New">New Tab</button><button id="teSave" title="Save">Save</button><button id="teDel" class="danger" title="Delete">Delete</button><span class="grow"></span><span id="teTitle" hidden></span><button class="hbtn exit" id="teClose" title="Close"><svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3 L9 9 M9 3 L3 9"/></svg></button></div>
       <div class="tebar">
         <label class="muted">Tuning <select id="teTuning"></select></label>
         <select id="teCapo" title="Capo"><option value="0">No Capo</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Capo ${i + 1}</option>`).join("")}</select>
@@ -1543,9 +1643,9 @@
         <button id="teClear" title="Clear All">Clear All</button>
       </div>
       <div class="tebar">
-        <button id="teAddBar" title="Add Bar">＋ Bar</button>
+        <button id="teAddBar" title="Add Bar">+ Bar</button>
         <button id="teDelBar" title="Remove Bar">− Bar</button>
-        <button id="teInsCol" title="Add Column">＋ Column</button>
+        <button id="teInsCol" title="Add Column">+ Column</button>
         <button id="teDelCol" title="Remove Column">− Column</button>
         <span class="tsep"></span>
         <span class="muted">Add:</span>
@@ -1634,7 +1734,6 @@
         </div>
         <div class="cgboxes" id="cgBoxes"></div>
         <div class="scneck" id="cgNeck"></div>
-        <div class="cginfo" id="cgInfo"></div>
       </div>
       <div class="scwrap scpane tbpane" id="scPaneTabs">
         <div class="scside">
@@ -1722,10 +1821,11 @@
           <label class="muted">Frets, Low E to High e<input type="text" id="shFrets" spellcheck="false" title="Frets" /></label>
           <div class="row"><span class="muted grow">Start Fret</span><button class="small" id="shBaseDown" title="Lower">−</button><b id="shBase">1</b><button class="small" id="shBaseUp" title="Higher">+</button></div>
           <div class="row"><span class="muted grow">Capo</span><button class="small" id="shCapoDown" title="Capo Down">−</button><b id="shCapo">No Capo</b><button class="small" id="shCapoUp" title="Capo Up">+</button></div>
-          <button id="shOther" title="Other Shape">↻ Other Shape</button>
+          <button id="shOther" title="Other Shapes" aria-expanded="false">Other Shapes ▾</button>
           <button id="shReset" title="Reset">Standard Fingering</button>
         </div>
       </div>
+      <div class="shalts" id="shAlts" hidden></div>
       <div class="modal-foot"><span class="grow"></span><button id="shCancel">Cancel</button><button class="primary" id="shSave">Save</button></div>
     </div>
   </div>
@@ -2273,8 +2373,10 @@
     const confidence = ac[bestLag] / (total / count || 1);
     return { bpm, confidence };
   }
-  async function detectBpm() {
+  async function detectBpm(opt = {}) {
+    if (opt instanceof Event) opt = {};
     if (detecting) return stopDetect("Stopped listening");
+    if (opt.quiet) flash(`🐱 Listening for the beat (${LISTEN_SECONDS}s)…`, 2000);
     const v = state.videoId ? getVideo() : null;
     if (!v) return flash("Open a video first");
     if (isAd()) return flash("Wait for the ad to finish");
@@ -2328,6 +2430,7 @@
       if (!r) return flash("🐱 I couldn't find a steady beat. Try a part with drums or strumming.");
       const bpm = Math.round(r.bpm);
       setBpm(bpm);
+      if (opt.onDone) return opt.onDone(bpm);
       if (!metro.on) startMetro(); // play along right away
       const orig = Math.abs(state.speed - 1) > 0.001 ? ` (about ${Math.round(r.bpm / state.speed)} BPM at 100% speed)` : "";
       const sure = r.confidence > 2.2 ? "" : " Not 100% sure. Try Tap Tempo to double-check.";
@@ -2335,7 +2438,7 @@
     }, 250);
     render();
   }
-  $("detect").onclick = detectBpm;
+  $("detect").onclick = () => detectBpm();
 
 
   root.querySelectorAll("#beats button").forEach((b) => (b.onclick = () => { M().beats = +b.dataset.b; metro.beat = 0; persist(); render(); }));
@@ -2842,7 +2945,21 @@
     }
     render();
   };
-  $("impBtn").onclick = () => $("libFile").click();
+  // Import: Chrome's Open dialog shows only .gpyc files
+  async function pickImport() {
+    if (typeof window.showOpenFilePicker === "function") {
+      try {
+        const hs = await window.showOpenFilePicker({ multiple: true, excludeAcceptAllOption: true, types: [{ description: "Guitar Playa Companion export", accept: { "application/json": [".gpyc"] } }] });
+        const files = await Promise.all(hs.map((h) => h.getFile()));
+        if (files.length) await importFiles(files);
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    $("libFile").click();
+  }
+  $("impBtn").onclick = pickImport;
   $("saveNew").onclick = newLoop;
   // the metronome section can be folded away; remember the choice (open by default)
   $("metroSec").addEventListener("toggle", () => {
@@ -3019,6 +3136,13 @@
     setTimeout(() => inputs[0].focus(), 0);
     return form;
   }
+  // the saved videos the list shows: its order, and only the ones the search finds
+  function libShown() {
+    const q = $("libSearch").value.trim().toLocaleLowerCase();
+    const has = (t) => !!t && t.toLocaleLowerCase().includes(q);
+    const loopHit = (v) => v.loops.some((l) => has(l.name) || has(l.desc));
+    return viewList().filter((v) => !q || has(v.name) || has(v.title) || has(v.desc) || has(v.notes) || loopHit(v));
+  }
   function renderLibrary(force) {
     const list = $("lib");
     const q = $("libSearch").value.trim().toLocaleLowerCase();
@@ -3030,7 +3154,7 @@
     $("libSort").value = sortMode();
     const nl = library.reduce((n, v) => n + v.loops.length, 0);
     $("libStats").textContent = library.length ? `${library.length} video${library.length === 1 ? "" : "s"} · ${nl} loop${nl === 1 ? "" : "s"}` : "";
-    $("libExport").disabled = !library.length;
+    $("libExport").disabled = $("libDoc").disabled = !library.length;
     // the video you're watching isn't saved yet: offer to save it
     if (state.videoId && !videoEntry()) {
       const c = el("div", "savecard");
@@ -3051,7 +3175,7 @@
     // search: video title, description, loop names and notes
     const has = (t) => !!t && t.toLocaleLowerCase().includes(q);
     const loopHit = (v) => v.loops.some((l) => has(l.name) || has(l.desc));
-    const view = viewList().filter((v) => !q || has(v.name) || has(v.title) || has(v.desc) || has(v.notes) || loopHit(v));
+    const view = libShown();
     if (q && !view.length) list.appendChild(el("div", "nomatch", `No saved videos match “${$("libSearch").value.trim()}”.`));
     view.forEach((v, idx) => {
       if (q && loopHit(v)) expanded.add(v.id); // show the loops that matched
@@ -3176,10 +3300,15 @@
   // ----- saving a file: Chrome's Save dialog, so you choose the folder and the name -----
   // The type (and so the extension) is fixed: a name typed without it gets it added back.
   // makeBlob runs after you pick the place (it may take a moment, e.g. gathering pictures).
+  // when a file was saved, for its name: 2026-11-28 1430 (24-hour time)
+  const fileStamp = (d = new Date()) => {
+    const p2 = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}${p2(d.getMinutes())}`;
+  };
   const safeName = (s, dflt) => String(s || "").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || dflt;
   async function saveFileAs(name, ext, mime, desc, makeBlob) {
     const base = safeName(String(name).replace(new RegExp("\\." + ext + "$", "i"), ""), "export");
-    const fileName = `${base}.${ext}`;
+    const fileName = `${base} ${fileStamp()}.${ext}`;
     if (typeof window.showSaveFilePicker === "function") {
       let handle = null;
       try {
@@ -3217,9 +3346,7 @@
   const FILE_APP = "YouTube Guitar Playa Companion";
   async function exportLibrary() {
     if (!library.length && !Object.keys(chordShapesMap).length && !customScales.length && !myTabs.length) return flash("Nothing saved to export yet");
-    const d = new Date();
-    const p2 = (n) => String(n).padStart(2, "0");
-    await saveFileAs(`guitar-playa-companion-${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, "gpyc", "application/json", "Guitar Playa Companion export", async () => {
+    await saveFileAs("guitar-playa-companion", "gpyc", "application/json", "Guitar Playa Companion export", async () => {
       const data = { app: FILE_APP, format: 1, exportedAt: new Date().toISOString(), videos: library, chordShapes: chordShapesMap, scales: customScales, tabs: myTabs, images: await imagesFor(library) };
       return new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     });
@@ -3229,6 +3356,8 @@
     x.id === y.id || (x.name === y.name && (x.a ?? null) === (y.a ?? null) && (x.b ?? null) === (y.b ?? null) && (x.speed ?? 1) === (y.speed ?? 1));
   async function importFiles(files) {
     let newVideos = 0, newLoops = 0, dups = 0, badFiles = 0, newNotes = 0;
+    files = files.filter((f) => /\.gpyc$/i.test(f.name || "")); // only Guitar Playa Companion files
+    if (!files.length) return flash("Choose a .gpyc file");
     for (const f of files) {
       let vids = null;
       try {
@@ -3333,8 +3462,151 @@
     flash(parts.join(", "), 4500);
   }
   $("libExport").onclick = exportLibrary;
+
+  // ----- Saved Videos as PDF (print), EPUB or text: all in one file, or a file for each video -----
+  let ldPop = null;
+  function closeLibDoc() {
+    if (!ldPop) return false;
+    ldPop.remove();
+    ldPop = null;
+    $("libDoc").classList.remove("open");
+    return true;
+  }
+  function openLibDoc() {
+    if (closeLibDoc()) return;
+    const st = state.settings;
+    const D = (st.libDoc = { fmt: "pdf", each: false, loops: true, chords: true, links: true, ...(st.libDoc || {}) });
+    const vids = libShown();
+    ldPop = el("div", "npop expop ldpop");
+    const seg = (id, items, val) => `<div class="sgrp" id="${id}">${items.map(([v, t]) => `<button data-v="${v}" class="${String(val) === v ? "active" : ""}">${t}</button>`).join("")}</div>`;
+    const draw = () => {
+      ldPop.innerHTML = `
+        <div class="ldrow"><span class="ldl">Format</span>${seg("ldFmt", [["pdf", "PDF / Print"], ["epub", "EPUB"], ["txt", "Text"]], D.fmt)}</div>
+        <div class="ldrow"><span class="ldl">Files</span>${seg("ldEach", [["false", "One File"], ["true", "One per Video"]], D.each)}</div>
+        <div class="ldrow ldchk"><label class="chk" title="Just the title, the video's link, the key, section names and the words"><input type="checkbox" id="ldLyrics" ${D.lyrics ? "checked" : ""}/> Lyrics Only</label></div>
+        <div class="ldrow ldchk${D.lyrics ? " off" : ""}"><label class="chk"><input type="checkbox" id="ldLoops" ${D.loops ? "checked" : ""} ${D.lyrics ? "disabled" : ""}/> Loops</label><label class="chk"><input type="checkbox" id="ldChords" ${D.chords ? "checked" : ""} ${D.lyrics ? "disabled" : ""}/> Chords</label><label class="chk"><input type="checkbox" id="ldLinks" ${D.links ? "checked" : ""} ${D.lyrics ? "disabled" : ""}/> Links</label></div>
+        <div class="ldnote">${vids.length === library.length ? `All ${vids.length} saved video${vids.length === 1 ? "" : "s"}` : `${vids.length} of ${library.length} videos: the ones your search shows`}, with their pages.${D.each && D.fmt === "pdf" ? " A print window opens for each video, one after another." : D.each ? " You choose a folder; a file is saved there for each video." : ""}</div>
+        <div class="exbtns"><span class="grow"></span><button class="primary" id="ldGo" ${vids.length ? "" : "disabled"}>${D.fmt === "pdf" ? "Print / Save as PDF" : "Save"}</button></div>`;
+    };
+    draw();
+    root.append(ldPop);
+    const place = () => {
+      const r = $("libDoc").getBoundingClientRect(), m = ldPop.getBoundingClientRect();
+      ldPop.style.left = clamp(r.left, 8, innerWidth - m.width - 8) + "px";
+      ldPop.style.top = (r.top - m.height - 6 > 8 ? r.top - m.height - 6 : r.bottom + 6) + "px";
+    };
+    place();
+    $("libDoc").classList.add("open");
+    ldPop.addEventListener("click", (e) => {
+      const b = e.target.closest(".sgrp button");
+      if (b) {
+        const g = b.parentElement.id;
+        if (g === "ldFmt") D.fmt = b.dataset.v;
+        if (g === "ldEach") D.each = b.dataset.v === "true";
+        persist();
+        draw();
+        return place();
+      }
+      if (e.target.closest("#ldGo")) {
+        closeLibDoc();
+        saveVideoDocs(vids, { ...D });
+      }
+    });
+    ldPop.addEventListener("change", (e) => {
+      if (e.target.id === "ldLyrics") {
+        D.lyrics = e.target.checked;
+        persist();
+        draw();
+        return place();
+      }
+      D.loops = ldPop.querySelector("#ldLoops").checked;
+      D.chords = ldPop.querySelector("#ldChords").checked;
+      D.links = ldPop.querySelector("#ldLinks").checked;
+      persist();
+    });
+  }
+  $("libDoc").onclick = (e) => {
+    e.stopPropagation();
+    openLibDoc();
+  };
+  window.addEventListener(
+    "mousedown",
+    (e) => {
+      if (!ldPop) return;
+      const path = e.composedPath();
+      if (!path.includes(ldPop) && !path.includes($("libDoc"))) closeLibDoc();
+    },
+    true
+  );
+  async function saveVideoDocs(vids, D) {
+    const o = D.lyrics ? { lyrics: true } : { loops: D.loops, chords: D.chords, links: D.links };
+    const ext = D.fmt === "epub" ? "epub" : "txt";
+    const mime = D.fmt === "epub" ? "application/epub+zip" : "text/plain";
+    const desc = D.fmt === "epub" ? "EPUB e-book" : "Text file";
+    const docsFor = (list) => Promise.all(list.map((v) => videoDoc(v, o)));
+    const blobFor = (title, docs) =>
+      D.fmt === "epub" ? buildEpub(title, docs.map((d) => ({ title: d.name, html: d.html }))) : new Blob([docs.map((d) => d.text).join("\n\n")], { type: "text/plain" });
+    const title = D.lyrics ? "Saved Videos (lyrics)" : "Saved Videos";
+    try {
+      if (!D.each) {
+        if (D.fmt === "pdf") return printDocs(title, await docsFor(vids));
+        return saveFileAs(title, ext, mime, desc, async () => blobFor(title, await docsFor(vids)));
+      }
+      if (D.fmt === "pdf") {
+        for (const v of vids) {
+          const [d] = await docsFor([v]);
+          await printDoc(d.name, d.html);
+        }
+        return;
+      }
+      // a file for each video, in a folder you pick
+      const names = new Set(), stamp = fileStamp();
+      const fileName = (v) => {
+        const base = `${safeName(v.name || v.title, "video")} ${stamp}`;
+        let n = `${base}.${ext}`, k = 2;
+        while (names.has(n.toLowerCase())) n = `${base} (${k++}).${ext}`;
+        names.add(n.toLowerCase());
+        return n;
+      };
+      if (typeof window.showDirectoryPicker === "function") {
+        let dir;
+        try {
+          dir = await window.showDirectoryPicker({ mode: "readwrite" });
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+          dir = null;
+        }
+        if (dir) {
+          let n = 0;
+          for (const v of vids) {
+            const [d] = await docsFor([v]);
+            const fh = await dir.getFileHandle(fileName(v), { create: true });
+            const w = await fh.createWritable();
+            await w.write(blobFor(d.name, [d]));
+            await w.close();
+            n++;
+          }
+          return flash(`Saved ${n} file${n === 1 ? "" : "s"} in “${dir.name}”`);
+        }
+      }
+      // no folder picker here: download them one by one
+      for (const v of vids) {
+        const [d] = await docsFor([v]);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blobFor(d.name, [d]));
+        a.download = fileName(v);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        await new Promise((r) => setTimeout(r, 300));
+      }
+    } catch (e) {
+      flash("Couldn't save the files");
+    }
+  }
   $("dlAll").onclick = exportLibrary;
-  $("libImport").onclick = () => $("libFile").click();
+  $("libImport").onclick = pickImport;
   $("libFile").addEventListener("change", async (e) => {
     const files = [...e.target.files];
     e.target.value = "";
@@ -3347,6 +3619,7 @@
     if (closeLoopPop()) return;
     if (closeActMenu()) return;
     if (closeExport()) return;
+    if (closeLibDoc()) return;
     if (closeLinkPop()) return;
     if (drawingOn) return setDrawing(false);
     if (closeMenu()) return notesTa.focus();
@@ -3896,7 +4169,7 @@
     const v = notesEntry();
     const title = v ? v.name || v.title : videoTitle();
     // a new page starts with the video's title (nothing is saved until you type)
-    notesTa.value = (v && v.notes && asSongText(v.notes)) || exampleSong(title);
+    notesTa.value = (v && v.notes && asSongText(v.notes)) || exampleSong(title, vid);
     ink = (v && Array.isArray(v.drawing) ? v.drawing : []).map((k) => ({ ...k, p: k.p.slice() }));
     inkUndo = [];
     setDrawing(false);
@@ -3912,7 +4185,9 @@
     if (notesMode() !== "preview") {
       setTimeout(() => {
         notesTa.focus();
-        const at = fresh ? Math.min(notesTa.value.indexOf("\n") + 1, notesTa.value.length) : 0; // a new page: the line under the title
+        const ls0 = notesTa.value.split("\n");
+      const below = ls0[0].length + 1 + (ls0[1] != null && VIDEO_LINE_RE.test(ls0[1]) ? ls0[1].length + 1 : 0);
+      const at = fresh ? Math.min(below, notesTa.value.length) : 0; // on a new page: the line under the title and link // a new page: the line under the title
         notesTa.setSelectionRange(at, at);
         notesTa.scrollTop = 0;
       }, 0);
@@ -4296,13 +4571,35 @@
   $("notesDone").onclick = () => $("notesClose").click();
   $("notesClose").onclick = closeNotes;
 
+  // ----- maximize: the editor fills the YouTube window; click again (or double-click the title bar) to go back -----
+  const notesMaxOn = () => !!state.settings.notesMax;
+  const ICON_MAX = '<svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"/></svg>';
+  const ICON_RESTORE = '<svg class="hico" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="1.8" y="4" width="6.2" height="6.2" rx="1"/><path d="M4 4 V2.4 Q4 1.8 4.6 1.8 H9.6 Q10.2 1.8 10.2 2.4 V7.4 Q10.2 8 9.6 8 H8"/></svg>';
+  function renderNotesMax() {
+    const on = notesMaxOn();
+    $("notesWin").classList.toggle("max", on);
+    const b = $("notesMax");
+    b.innerHTML = on ? ICON_RESTORE : ICON_MAX;
+    b.title = on ? "Restore" : "Maximize";
+    b.setAttribute("aria-pressed", String(on));
+    if (notesOpen()) requestAnimationFrame(() => sizeInk());
+  }
+  function setNotesMax(on) {
+    state.settings.notesMax = !!on;
+    persist();
+    renderNotesMax();
+  }
+  $("notesMax").onclick = () => setNotesMax(!notesMaxOn());
+  $("notesHead").addEventListener("dblclick", (e) => !e.target.closest("button") && setNotesMax(!notesMaxOn()));
+  renderNotesMax();
+
   // move the notes window by its title bar; remember where it was and how big
   (() => {
     const head = $("notesHead");
     const win = $("notesWin");
     let drag = null;
     head.addEventListener("mousedown", (e) => {
-      if (e.target.closest("button")) return;
+      if (e.target.closest("button") || notesMaxOn()) return; // a maximized window stays put
       const r = win.getBoundingClientRect();
       drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
       e.preventDefault();
@@ -4322,7 +4619,7 @@
     let sizeTimer = null;
     try {
       new ResizeObserver(() => {
-        if (!notesOpen()) return;
+        if (!notesOpen() || notesMaxOn()) return; // keep the size it goes back to
         clearTimeout(sizeTimer);
         sizeTimer = setTimeout(() => {
           const r = win.getBoundingClientRect();
@@ -4336,33 +4633,143 @@
 
   // ----- chord chips and chord shapes beside the song -----
   const CAPO_RE = /^\s*capo\s*:?\s*(\d{1,2})\b.*$/im;
+  // what the Capo list shows: "" (no capo line: "Capo"), "0" (No Capo) or the fret
+  function pageCapoChoice(text = notesTa.value) {
+    const line = text.split("\n").slice(1, 10).find((l) => /^\s*capo\b/i.test(l));
+    if (!line) return "";
+    const n = pageCapo(text);
+    return n ? String(n) : /^\s*capo\s*:?\s*(none|no|0)?\s*$/i.test(line) || /no\s*capo/i.test(line) ? "0" : "";
+  }
   function pageCapo(text = notesTa.value) {
     const head = text.split("\n").slice(0, 8).join("\n");
     const m = head.match(CAPO_RE);
     return m ? clamp(+m[1], 0, 12) : 0;
   }
   const withCapo = (sh) => (sh && pageCapo() && !sh.capo ? { ...sh, capo: pageCapo() } : sh);
-  $("edCapo").addEventListener("change", (e) => {
-    const n = +e.target.value || 0;
-    const v = notesTa.value;
-    const ls = v.split("\n");
-    const at = ls.slice(0, 8).findIndex((l) => CAPO_RE.test(l));
-    if (at >= 0) {
-      // change or take away the capo line
-      const a = ls.slice(0, at).join("\n").length + (at ? 1 : 0), b = a + ls[at].length;
-      if (n) edReplace(a, b, `Capo ${n}`);
-      else edReplace(a, Math.min(v.length, b + 1), "");
-    } else if (n) {
-      // under the title
-      const a = ls[0].length;
-      edReplace(a, a, `\nCapo ${n}`);
+  // the Key, Capo and Tuning lines under the title: change the line if it's there, else add it after the others
+  const HEAD_LINES = [
+    ["key", /^\s*key\s*:/i],
+    ["capo", /^\s*capo\b/i],
+    ["tuning", /^\s*tuning\s*:/i],
+    ["bpm", /^\s*(?:bpm|tempo)\s*:/i],
+  ];
+  function setHeadLine(kind, text, addIfMissing = true) {
+    const ls = notesTa.value.split("\n");
+    const head = ls.slice(0, 10);
+    const off = (i) => ls.slice(0, i).join("\n").length + (i ? 1 : 0);
+    const re = HEAD_LINES.find((h) => h[0] === kind)[1];
+    const at = head.findIndex((l, i) => i > 0 && re.test(l));
+    if (at >= 0) return edReplace(off(at), off(at) + ls[at].length, text);
+    if (!addIfMissing) return;
+    // after the ones already there, in the order you picked them, or under the title (and the video's link)
+    let after = ls[1] != null && VIDEO_LINE_RE.test(ls[1]) ? 1 : 0;
+    for (const [, r] of HEAD_LINES) {
+      const i = head.findIndex((l, j) => j > 0 && r.test(l));
+      if (i > after) after = i;
     }
+    const a = off(after) + ls[after].length;
+    edReplace(a, a, "\n" + text);
+  }
+  $("edCapo").addEventListener("change", (e) => {
+    if (e.target.value === "") return;
+    const n = +e.target.value || 0;
+    setHeadLine("capo", n ? `Capo: ${n}` : "Capo: None");
     renderPreview();
   });
+  // Key: every major and minor key; picking one writes "Key: G Major" under the title
+  const KEY_ROOTS = {
+    maj: ["C", "C#", "Db", "D", "Eb", "E", "F", "F#", "Gb", "G", "Ab", "A", "Bb", "B"],
+    min: ["C", "C#", "D", "D#", "Eb", "E", "F", "F#", "G", "G#", "A", "A#", "Bb", "B"],
+  };
+  (() => {
+    const sel = $("edKey");
+    sel.append(Object.assign(new Option("Key", ""), { hidden: true }));
+    for (const [g, minor] of [["Major", false], ["Minor", true]]) {
+      const og = document.createElement("optgroup");
+      og.label = g;
+      for (const r of KEY_ROOTS[minor ? "min" : "maj"]) og.append(new Option(`${NL ? NL.pretty(r) : r} ${minor ? "Minor" : "Major"}`, `${r}|${minor ? 1 : 0}`));
+      sel.append(og);
+    }
+    sel.value = "";
+  })();
+  function pageKeyChoice(text = notesTa.value) {
+    if (!NL) return "";
+    for (const l of text.split("\n").slice(1, 10)) {
+      const k = NL.parseKeyLine(l);
+      if (k) return `${k.root}|${k.minor ? 1 : 0}`;
+    }
+    return "";
+  }
+  $("edKey").addEventListener("change", (e) => {
+    const [root, m] = e.target.value.split("|");
+    if (!root) return;
+    setHeadLine("key", `Key: ${keyName({ root, minor: m === "1" })}`);
+    renderPreview();
+  });
+  // Tuning: a line under the title, picked from the list
+  const EDIT_TUNINGS = NL ? NL.TUNINGS.filter((t) => t.instr !== "uke") : [];
+  const tuningLabel = (t) => (t.instr === "bass" ? t.name : t.name.replace(/^Guitar: /, ""));
+  function pageTuning(text = notesTa.value) {
+    const m = text.split("\n").slice(1, 10).join("\n").match(/^\s*tuning\s*:\s*(.+?)\s*$/im);
+    if (!m) return "";
+    const v = m[1].toLowerCase();
+    const t = EDIT_TUNINGS.find((x) => tuningLabel(x).toLowerCase() === v || x.name.toLowerCase() === v || x.id === v) || EDIT_TUNINGS.find((x) => tuningLabel(x).toLowerCase().startsWith(v) || v.startsWith(tuningLabel(x).toLowerCase().replace(/\s*\(.*$/, "")));
+    return t ? t.id : "";
+  }
+  if (NL) {
+    fillTunings($("edTuning"), EDIT_TUNINGS);
+    $("edTuning").prepend(Object.assign(new Option("Tuning", ""), { hidden: true }));
+    $("edTuning").value = "";
+  }
+  $("edTuning").addEventListener("change", (e) => {
+    const t = EDIT_TUNINGS.find((x) => x.id === e.target.value);
+    if (!t) return;
+    setHeadLine("tuning", `Tuning: ${tuningLabel(t)}`);
+    renderPreview();
+  });
+  // ----- Lyrics Only (toolbar toggle): the page shows just the title, link, key, sections and words.
+  // Chord lines, chords in the words, tabs, capo and tuning lines, loops, pictures, drawings and the key's
+  // notes are hidden, not deleted; the words can still be edited.
+  const lyricsViewOn = () => !!state.settings.lyricsView;
+  function setLyricsView(on) {
+    state.settings.lyricsView = !!on;
+    persist();
+    renderLyricsView();
+  }
+  function renderLyricsView() {
+    const on = lyricsViewOn();
+    $("notesWin").classList.toggle("lyrmode", on);
+    const b = $("edLyrOnly");
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  }
+  // in Lyrics Only, Backspace / Delete don't join a line onto a hidden one (a chord line above it, say)
+  $("notesText").addEventListener(
+    "keydown",
+    (e) => {
+      if (!lyricsViewOn() || (e.key !== "Backspace" && e.key !== "Delete")) return;
+      const a = notesTa.selectionStart, b = notesTa.selectionEnd, v = notesTa.value;
+      if (a !== b) return;
+      const lines = v.slice(0, a).split("\n"), i = lines.length - 1;
+      const all = v.split("\n");
+      if (e.key === "Backspace" && a > 0 && v[a - 1] === "\n" && NL.lyricsHides(all, i - 1)) e.preventDefault();
+      if (e.key === "Delete" && v[a] === "\n" && NL.lyricsHides(all, i + 1)) e.preventDefault();
+    },
+    true
+  );
+  $("edLyrOnly").addEventListener("mousedown", (e) => e.preventDefault()); // keep the cursor in the text
+  $("edLyrOnly").addEventListener("click", () => setLyricsView(!lyricsViewOn()));
   function renderPreview() {
     if (!NL) return;
     const t = notesTa.value;
-    if (root.activeElement !== $("edCapo")) $("edCapo").value = String(pageCapo(t));
+    renderLyricsView();
+    if (root.activeElement !== $("edCapo")) $("edCapo").value = pageCapoChoice(t);
+    if (root.activeElement !== $("edTuning")) $("edTuning").value = pageTuning(t);
+    if (root.activeElement !== $("edKey")) {
+      const k = pageKeyChoice(t);
+      $("edKey").value = k;
+      if ($("edKey").value !== k) $("edKey").value = ""; // a key that isn't in the list
+    }
     const used = NL.sheetChords(t);
     renderRefs();
     const shapes = $("edShapes");
@@ -4846,7 +5253,8 @@
     const appCss = (root.querySelector("style")?.textContent || "")
       .replace(/:host\(\[data-theme="light"\]\)/g, ":root")
       .replace(/:host\s*\{/, ".ygc-unused {");
-    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${NL.esc(title)}</title><style>${appCss}${PRINT_CSS}${landscape ? "@page { size: landscape; }" : ""}</style></head><body>${body}</body></html>`;
+    // the title is the PDF's file name when you save it: with the date and 24-hour time
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${NL.esc(`${title} ${fileStamp()}`)}</title><style>${appCss}${PRINT_CSS}${landscape ? "@page { size: landscape; }" : ""}</style></head><body>${body}</body></html>`;
     document.getElementById("ygc-print")?.remove();
     const f = document.createElement("iframe");
     f.id = "ygc-print";
@@ -4856,15 +5264,19 @@
     d.open();
     d.write(html);
     d.close();
-    setTimeout(() => {
-      try {
-        f.contentWindow.focus();
-        f.contentWindow.print();
-      } catch (e) {
-        flash("Couldn't open the print window");
-      }
-      setTimeout(() => f.remove(), 60000);
-    }, 250);
+    // resolves once the print window is closed (so several can be printed one after another)
+    return new Promise((done) =>
+      setTimeout(() => {
+        try {
+          f.contentWindow.focus();
+          f.contentWindow.print();
+        } catch (e) {
+          flash("Couldn't open the print window");
+        }
+        setTimeout(() => f.remove(), 60000);
+        done();
+      }, 250)
+    );
   }
   async function printNotesPdf(o = {}) {
     const v = notesEntry();
@@ -4902,6 +5314,257 @@
     }
     printDoc(name, `${shapes}${pageHtml}${linkList}${video}`);
   }
+  // ----- a video as a document: its page (with chord shapes, loops and links) for PDF/print, EPUB or a text file -----
+  // o: { chords, links, loops } — what to include. `live`: the page open in the editor (its unsaved text,
+  // drawing and size), else the saved page.
+  const ytUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
+  function docChords(text, v) {
+    const side = (v && Array.isArray(v.sideChords) ? v.sideChords : []).filter((c) => NL.isChord(c));
+    return [...new Set([...NL.sheetChords(text), ...side])];
+  }
+  // the page laid out as in the editor (formatting, colours, pictures), with its drawing on top
+  async function pageHtmlFor(text, drawing, size) {
+    const esc = NL.esc, fam = fontStack(pageFontKey()), cs = chordSpacing(pageSize(), fam);
+    if (!isFixedFont(pageFontKey())) cs.ls = 0;
+    let W = Math.max((size && size.w) || 0, 600), H = (size && size.h) || 0;
+    for (const k of drawing || [])
+      for (let q = 0; q < k.p.length; q += 2) {
+        W = Math.max(W, k.p[q] + 20);
+        H = Math.max(H, k.p[q + 1] + 20);
+      }
+    const zoom = Math.min(1, 670 / W);
+    const inkSvg = drawing && drawing.length ? `<svg class="pink" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${$("edInk").querySelector("defs").outerHTML}${drawing.map((k) => inkEl(k, "#222").outerHTML).join("")}</svg>` : "";
+    let html = `<div class="pgwrap" style="zoom:${zoom.toFixed(3)}"><div class="pg"><div class="live${pageColor() ? " pc-" + pageColor() : ""}" style="--edfs:${pageSize()}px;--edff:${esc(fam)};--chfs:${cs.ch}px;--chls:${cs.ls.toFixed(3)}px">${NL.liveMarkup(text).html}</div>${inkSvg}</div></div>`;
+    for (const m of [...html.matchAll(/data-img="([a-z0-9]+)"/g)]) {
+      const d = await loadImage(m[1]);
+      if (d) html = html.replace(`data-img="${m[1]}"`, `src="${d}"`);
+    }
+    return html;
+  }
+  // the page's text without its title line (the title is the heading)
+  function withoutTitle(text, name) {
+    const ls = text.replace(/\s+$/, "").split("\n");
+    return ls[0].replace(/^#{1,3}\s+/, "").trim() === String(name).trim() ? ls.slice(1).join("\n").replace(/^\n+/, "") : ls.join("\n");
+  }
+  // Lyrics Only: the title, the video's link, the key, section names ([Verse] …) and the words.
+  // Chord lines, chords inside the words, tabs, capo and tuning lines, loops and pictures are left out.
+  function lyricsOnly(src, vid) {
+    const out = [];
+    let fence = false, hasLink = false;
+    src.replace(/\s+$/, "").split("\n").forEach((line, i) => {
+      if (/^\s*```/.test(line)) return void (fence = !fence);
+      if (fence) return;
+      if (i === 0) return void out.push(line);
+      if (i < 10 && VIDEO_LINE_RE.test(line)) return void ((hasLink = true), out.push(line.trim()));
+      if (i < 10 && /^\s*key\s*:/i.test(line)) return void out.push(line.trim());
+      if (i < 10 && (/^\s*capo\b/i.test(line) || /^\s*tuning\s*:/i.test(line) || /^\s*(?:bpm|tempo)\s*:/i.test(line))) return;
+      if (NL.isTabLine(line) || NL.isChordLine(line) || LOOP_RE.test(line) || /^\s*!\[/.test(line) || /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) return;
+      if (NL.isSectionLine(line)) return void out.push(line.trim());
+      out.push(line.replace(/\[([^\]\s]+)\]/g, (m, c) => (NL.isChord(c) ? "" : m)).replace(/[ \t]+$/, ""));
+    });
+    // the video's link under the title, if the page doesn't have it
+    if (!hasLink && vid) out.splice(1, 0, `https://www.youtube.com/watch?v=${vid}`);
+    return out.join("\n").replace(/\n{3,}/g, "\n\n");
+  }
+  async function videoDoc(v, o, live) {
+    const esc = NL.esc;
+    if (o.lyrics) {
+      const name0 = (v && (v.name || v.title)) || (live ? videoTitle() : "Video");
+      const vid0 = v ? v.videoId : live ? notesVid : null;
+      let src = live ? notesTa.value : (v && v.notes) || "";
+      if (!src.trim()) src = `# ${name0}`;
+      if (src.split("\n")[0].replace(/^#{1,3}\s+/, "").trim() !== String(name0).trim()) src = `# ${name0}\n` + src; // the title on top
+      const lyr = lyricsOnly(src, vid0);
+      return { name: name0, html: await pageHtmlFor(lyr, [], null), text: plainText(lyr).replace(/\s+$/, "") + "\n" };
+    }
+    const name = (v && (v.name || v.title)) || (live ? videoTitle() : "Video");
+    const vid = v ? v.videoId : live ? notesVid : null;
+    const text = live ? notesTa.value.replace(/\s+$/, "") : ((v && v.notes) || "").replace(/\s+$/, "");
+    const drawing = live ? ink : (v && v.drawing) || [];
+    const used = o.chords ? docChords(text, v) : [];
+    const loops = (o.loops && v && v.loops) || [];
+    const links = (o.links && v && v.links) || [];
+    const h = [`<h1>${esc(name)}</h1>`];
+    const t = [name, ""];
+    if (o.loops && vid) {
+      h.push(`<p class="meta"><a href="${esc(ytUrl(vid))}">${esc(ytUrl(vid))}</a>${v && v.desc ? `<br>${esc(v.desc)}` : ""}</p>`);
+      t.push(ytUrl(vid), ...(v && v.desc ? [v.desc] : []), "");
+    }
+    if (used.length) {
+      h.push(`<div class="shapes">${used.map((c) => NL.chordDiagramSvg(c, live ? withCapo(NL.chordShape(c)) : NL.chordShape(c), { rootPc: NL.chordRootPc(c) })).join("")}</div>`);
+      t.push("Chords", ...used.map(shapeText), "");
+    }
+    if (loops.length) {
+      const sp = (l) => `${Math.round((l.speed || 1) * 100)}%`;
+      h.push(`<h2>Loops</h2><table class="loops"><tr><th>Loop</th><th>A</th><th>B</th><th>Speed</th></tr>${loops.map((l) => `<tr><td>${esc(l.name || "Loop")}${l.desc ? `<br><span class="c">${esc(l.desc)}</span>` : ""}</td><td>${esc(fmt(l.a))}</td><td>${esc(fmt(l.b))}</td><td>${sp(l)}</td></tr>`).join("")}</table>`);
+      t.push("Loops", ...loops.map((l) => `${l.name || "Loop"}: ${fmt(l.a)} – ${fmt(l.b)}, speed ${sp(l)}${l.desc ? ` (${l.desc})` : ""}`), "");
+    }
+    const body = withoutTitle(text, name);
+    if (body.trim()) {
+      if (o.loops) h.push(`<h2>Page</h2>`);
+      const size = live ? { w: $("notesText").scrollWidth, h: $("notesText").scrollHeight } : null;
+      // the title is the heading above; a page with a drawing keeps its title line so the drawing stays in place
+      h.push(await pageHtmlFor(drawing.length ? text : body, drawing, size));
+      t.push(plainText(body).replace(/\s+$/, ""), "");
+    }
+    if (links.length) {
+      h.push(`<h2>Links</h2><ul>${links.map((k) => `<li><a href="${esc(k.url)}">${esc(k.name || k.url)}</a>${k.name ? ` <span class="c">${esc(k.url)}</span>` : ""}${k.comment ? `<br><span class="c">${esc(k.comment)}</span>` : ""}</li>`).join("")}</ul>`);
+      t.push("Links", ...links.map((k) => [k.name, k.url, k.comment].filter(Boolean).join(" — ")), "");
+    }
+    if (!o.loops && o.links && vid) {
+      h.push(`<h2>Video</h2><ul><li><a href="${esc(ytUrl(vid))}">${esc(ytUrl(vid))}</a></li></ul>`);
+      t.push("Video", ytUrl(vid), "");
+    }
+    return { name, html: h.join(""), text: t.join("\n").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "") + "\n" };
+  }
+  // the app's look, for a page outside the panel (light colours)
+  function docCss() {
+    const appCss = (root.querySelector("style")?.textContent || "").replace(/:host\(\[data-theme="light"\]\)/g, ":root").replace(/:host\s*\{/, ".ygc-unused {");
+    return appCss + PRINT_CSS + `
+    table.loops { border-collapse: collapse; font-size: 12px; margin: 0 0 8px; } table.loops th, table.loops td { border: 1px solid #ccc; padding: 3px 8px; text-align: left; vertical-align: top; }
+    table.loops th { background: #f3f3f3; } .pbreak { break-before: page; page-break-before: always; height: 0; }`;
+  }
+
+  // ----- EPUB: a small e-book (EPUB 3) put together here; each video is a chapter -----
+  const CRC_T = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(b) {
+    let c = 0xffffffff;
+    for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  // a zip with the files stored as they are (EPUB needs "mimetype" first and uncompressed)
+  function makeZip(files) {
+    const enc = new TextEncoder(), parts = [], dir = [];
+    const d = new Date();
+    const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    let off = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), data = typeof f.data === "string" ? enc.encode(f.data) : f.data;
+      const crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true);
+      lh.setUint16(4, 20, true);
+      lh.setUint16(6, 0x0800, true); // names are UTF-8
+      lh.setUint16(8, 0, true); // stored
+      lh.setUint16(10, time, true);
+      lh.setUint16(12, date, true);
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, data.length, true);
+      lh.setUint32(22, data.length, true);
+      lh.setUint16(26, name.length, true);
+      lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), name, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true);
+      ch.setUint16(4, 20, true);
+      ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0x0800, true);
+      ch.setUint16(10, 0, true);
+      ch.setUint16(12, time, true);
+      ch.setUint16(14, date, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, data.length, true);
+      ch.setUint32(24, data.length, true);
+      ch.setUint16(28, name.length, true);
+      ch.setUint32(42, off, true);
+      dir.push(new Uint8Array(ch.buffer), name);
+      off += 30 + name.length + data.length;
+    }
+    const dirLen = dir.reduce((n, p) => n + p.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, dirLen, true);
+    end.setUint32(16, off, true);
+    return new Blob([...parts, ...dir, new Uint8Array(end.buffer)], { type: "application/epub+zip" });
+  }
+  const xmlEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  // chapters: [{ title, html }] → an .epub Blob. Pictures in the pages become files in the book.
+  function buildEpub(title, chapters) {
+    const files = [], images = [];
+    const imgExt = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp", "image/svg+xml": "svg" };
+    const ser = new XMLSerializer();
+    const xhtml = chapters.map((ch, i) => {
+      const doc = new DOMParser().parseFromString(`<!DOCTYPE html><html><head></head><body>${ch.html}</body></html>`, "text/html");
+      // things that only make sense in the editor
+      doc.querySelectorAll("[contenteditable]").forEach((x) => x.removeAttribute("contenteditable"));
+      doc.querySelectorAll("[draggable]").forEach((x) => x.removeAttribute("draggable"));
+      doc.querySelectorAll("img").forEach((img) => {
+        const m = (img.getAttribute("src") || "").match(/^data:([^;,]+)((?:;[^;,]*)*),(.*)$/s);
+        if (!m || !imgExt[m[1]]) return img.getAttribute("src") ? null : img.remove();
+        let bytes;
+        if (/;base64/i.test(m[2])) {
+          const bin = atob(m[3]);
+          bytes = new Uint8Array(bin.length);
+          for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+        } else bytes = new TextEncoder().encode(decodeURIComponent(m[3]));
+        const name = `images/img${images.length + 1}.${imgExt[m[1]]}`;
+        images.push({ name, type: m[1], bytes });
+        img.setAttribute("src", name);
+        if (!img.hasAttribute("alt")) img.setAttribute("alt", "");
+      });
+      const hasSvg = !!doc.querySelector("svg");
+      const body = ser.serializeToString(doc.body).replace(/^<body[^>]*>/, "").replace(/<\/body>$/, "");
+      const file = `ch${i + 1}.xhtml`;
+      files.push({
+        name: "OEBPS/" + file,
+        data: `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="UTF-8"/><title>${xmlEsc(ch.title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>${body}</body></html>`,
+      });
+      return { file, title: ch.title, hasSvg };
+    });
+    const id = "urn:uuid:" + (crypto.randomUUID ? crypto.randomUUID() : newId());
+    const modified = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+    const opf = `<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="bookid">${id}</dc:identifier>
+    <dc:title>${xmlEsc(title)}</dc:title>
+    <dc:language>en</dc:language>
+    <dc:creator>Guitar Playa Companion</dc:creator>
+    <meta property="dcterms:modified">${modified}</meta>
+  </metadata>
+  <manifest>
+    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+    <item id="css" href="style.css" media-type="text/css"/>
+${xhtml.map((c, i) => `    <item id="c${i + 1}" href="${c.file}" media-type="application/xhtml+xml"${c.hasSvg ? ' properties="svg"' : ""}/>`).join("\n")}
+${images.map((m, i) => `    <item id="i${i + 1}" href="${m.name}" media-type="${m.type}"/>`).join("\n")}
+  </manifest>
+  <spine>
+${xhtml.map((c, i) => `    <itemref idref="c${i + 1}"/>`).join("\n")}
+  </spine>
+</package>`;
+    const nav = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="UTF-8"/><title>${xmlEsc(title)}</title></head><body>
+<nav epub:type="toc" id="toc"><h1>${xmlEsc(title)}</h1><ol>
+${xhtml.map((c) => `<li><a href="${c.file}">${xmlEsc(c.title)}</a></li>`).join("\n")}
+</ol></nav></body></html>`;
+    // the app's look; pages keep their line breaks and chord spacing, but wrap on small screens
+    const css = docCss().replace(/@page\s*\{[^}]*\}/g, "") + `
+    body { margin: 0 4%; } .pgwrap { zoom: 1 !important; } .pg .live { white-space: pre-wrap; padding: 0; }
+    .pg .pink { display: none; } svg { max-width: 100%; height: auto; }`;
+    return makeZip([
+      { name: "mimetype", data: "application/epub+zip" },
+      { name: "META-INF/container.xml", data: `<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>` },
+      { name: "OEBPS/content.opf", data: opf },
+      { name: "OEBPS/nav.xhtml", data: nav },
+      { name: "OEBPS/style.css", data: css },
+      ...files,
+      ...images.map((m) => ({ name: "OEBPS/" + m.name, data: m.bytes })),
+    ]);
+  }
+  // print (or save as PDF) several documents at once: one after another in one file
+  const printDocs = (title, docs) => printDoc(title, docs.map((d) => d.html).join('<div class="pbreak"></div>'));
   const textWithout = (node, sel) => {
     const c = node.cloneNode(true);
     c.querySelectorAll(sel).forEach((x) => x.remove());
@@ -4937,7 +5600,7 @@
     if (tab === "caged") {
       const cg = CG();
       const title = `${NL.pretty(cg.root)} ${cg.minor ? "minor" : "major"}: CAGED shapes`;
-      return printDoc(title, `<h1>${esc(title)}</h1><div class="cgboxes">${$("cgBoxes").innerHTML}</div><div class="scneck">${$("cgNeck").innerHTML}</div><p class="meta">${esc(textWithout($("cgInfo"), "button, a"))}</p>`, true);
+      return printDoc(title, `<h1>${esc(title)}</h1><div class="cgboxes">${$("cgBoxes").innerHTML}</div><div class="scneck">${$("cgNeck").innerHTML}</div>`, true);
     }
     const key = circleKey();
     printDoc(`Key of ${NL.pretty(key.title)}`, `<h1>Circle of fifths: ${esc(NL.pretty(key.title))}</h1><div class="cfprint"><div>${$("cfSvg").innerHTML}</div><div class="cfinfo">${$("cfInfo").innerHTML.replace(/<button[\s\S]*?<\/button>/g, "")}</div></div>`);
@@ -4955,36 +5618,59 @@
     if (closeExport()) return;
     const st = state.settings;
     exPop = el("div", "npop expop");
-    exPop.innerHTML = `<label class="chk"><input type="checkbox" id="exChords" ${st.exportChords ? "checked" : ""}/> Include Chords</label>
+    exPop.innerHTML = `<label class="chk" title="Just the title, the video's link, the key, section names and the words"><input type="checkbox" id="exLyrics" ${st.exportLyrics ? "checked" : ""}/> Lyrics Only</label>
+      <label class="chk"><input type="checkbox" id="exChords" ${st.exportChords ? "checked" : ""}/> Include Chords</label>
       <label class="chk"><input type="checkbox" id="exLinks" ${st.exportLinks ? "checked" : ""}/> Include Links</label>
-      <div class="exbtns"><button id="exTxt">Text File</button><button id="exPdf" title="PDF">PDF</button><button id="exPrint" title="Print">Print</button></div>`;
+      <div class="exbtns"><button id="exTxt">Text File</button><button id="exPdf" title="PDF">PDF</button><button id="exEpub" title="EPUB e-book">EPUB</button><button id="exPrint" title="Print">Print</button></div>`;
     root.append(exPop);
     const r = $("edExport").getBoundingClientRect(), m = exPop.getBoundingClientRect();
     exPop.style.left = clamp(r.right - m.width, 8, innerWidth - m.width - 8) + "px";
     exPop.style.top = (r.bottom + 6 + m.height < innerHeight ? r.bottom + 6 : Math.max(8, r.top - m.height - 6)) + "px";
     $("edExport").classList.add("open");
     const opts = () => {
+      st.exportLyrics = exPop.querySelector("#exLyrics").checked;
       st.exportChords = exPop.querySelector("#exChords").checked;
       st.exportLinks = exPop.querySelector("#exLinks").checked;
+      // Lyrics Only leaves out chords and links
+      for (const id of ["#exChords", "#exLinks"]) {
+        exPop.querySelector(id).disabled = st.exportLyrics;
+        exPop.querySelector(id).parentElement.classList.toggle("off", st.exportLyrics);
+      }
       persist();
-      return { chords: st.exportChords, links: st.exportLinks };
+      return { chords: st.exportChords, links: st.exportLinks, lyrics: st.exportLyrics };
     };
-    exPop.querySelector("#exChords").addEventListener("change", opts);
-    exPop.querySelector("#exLinks").addEventListener("change", opts);
-    exPop.querySelector("#exTxt").addEventListener("click", () => {
+    opts();
+    for (const id of ["#exLyrics", "#exChords", "#exLinks"]) exPop.querySelector(id).addEventListener("change", opts);
+    // the page's words only, as a text file or for print / PDF
+    const lyricsDoc = async () => {
+      saveNotesNow();
+      return videoDoc(notesEntry(), { lyrics: true }, true);
+    };
+    exPop.querySelector("#exTxt").addEventListener("click", async () => {
       const o = opts();
       closeExport();
-      downloadNotes(o);
+      if (!o.lyrics) return downloadNotes(o);
+      const d = await lyricsDoc();
+      saveFileAs(safeName(`${d.name} (lyrics)`, "lyrics"), "txt", "text/plain", "Text file", () => new Blob([d.text], { type: "text/plain" }));
     });
-    exPop.querySelector("#exPrint").addEventListener("click", () => {
+    const pdf = async () => {
       const o = opts();
       closeExport();
-      printNotesPdf(o);
-    });
-    exPop.querySelector("#exPdf").addEventListener("click", () => {
+      if (!o.lyrics) return printNotesPdf(o);
+      const d = await lyricsDoc();
+      printDoc(`${d.name} (lyrics)`, d.html);
+    };
+    exPop.querySelector("#exPrint").addEventListener("click", pdf);
+    exPop.querySelector("#exPdf").addEventListener("click", pdf);
+    exPop.querySelector("#exEpub").addEventListener("click", () => {
       const o = opts();
       closeExport();
-      printNotesPdf(o);
+      saveNotesNow();
+      const v = notesEntry(), name = v ? v.name || v.title : videoTitle();
+      saveFileAs(safeName(o.lyrics ? `${name} (lyrics)` : name, "video"), "epub", "application/epub+zip", "EPUB e-book", async () => {
+        const d = await videoDoc(v, { ...o, loops: false }, true);
+        return buildEpub(d.name, [{ title: d.name, html: d.html }]);
+      });
     });
   }
   $("edExport").addEventListener("click", openExport);
@@ -5041,7 +5727,23 @@
     if (links.length) text += "\n\nLinks\n" + links.map((k) => [k.name, k.url, k.comment].filter(Boolean).join(" — ")).join("\n");
     saveFileAs(safeName(name, "video"), "txt", "text/plain", "Text file", () => new Blob([text.endsWith("\n") ? text : text + "\n"], { type: "text/plain" }));
   }
+  // the tempo under the title: "BPM: 120" (from the metronome, or Guess → BPM listening to the video)
+  function insertBpmLine(bpm) {
+    if (!notesOpen()) {
+      if (!state.videoId) return flash("Open a video first");
+      openNotes(state.videoId);
+    }
+    setTimeout(() => {
+      setHeadLine("bpm", `BPM: ${Math.round(bpm)}`);
+      renderPreview();
+      flash(`🐱 About ${Math.round(bpm)} BPM, added to the page`);
+    }, 0);
+  }
   function mdAction(k) {
+    if (k === "guessbpm") {
+      if (notesVid !== state.videoId) return flash("Open this video first");
+      return detectBpm({ onDone: insertBpmLine, quiet: true });
+    }
     if (k.startsWith("loopins:")) return insertLoopLine(k.slice(8));
     if (k.startsWith("hl:")) return mdHighlight(k.slice(3));
     if (k.startsWith("fc:")) return mdHighlight(k.slice(3), true);
@@ -5272,19 +5974,8 @@
   // "Key: G Major" under the title (and under the capo line, if there is one); an old key line is replaced
   $("gkIns").onclick = () => {
     if (!gkBest || !notesOpen()) return closeGuessKey();
-    const v = notesTa.value, ls = v.split("\n");
-    const line = `Key: ${keyName(gkBest)}`;
-    const old = ls.slice(0, 6).findIndex((l) => /^\s*key\s*:/i.test(l));
     closeGuessKey();
-    if (old >= 0) {
-      const a = ls.slice(0, old).join("\n").length + (old ? 1 : 0);
-      edReplace(a, a + ls[old].length, line);
-    } else {
-      const capoAt = ls.slice(0, 4).findIndex((l) => CAPO_RE.test(l));
-      const after = capoAt >= 0 ? capoAt : 0;
-      const a = ls.slice(0, after + 1).join("\n").length;
-      edReplace(a, a, "\n" + line);
-    }
+    setHeadLine("key", `Key: ${keyName(gkBest)}`);
     renderPreview();
   };
   $("gkCancel").onclick = $("gkClose").onclick = closeGuessKey;
@@ -5361,6 +6052,7 @@
     guess: () => [
       { icon: "mic", label: "Lyrics", md: "lyrics" },
       { icon: "key", label: "Key", md: "key" },
+      { icon: "metro", label: "BPM", hint: "listens", md: "guessbpm" },
     ],
     insert: () => [
       { icon: "ul", label: "Bulleted List", hint: "-", md: "ul" },
@@ -6352,8 +7044,8 @@
     if (!scale || !info || !info.notes || !info.notes.length) return (box.innerHTML = "");
     const k = NL.scaleKeySignature(info);
     const key = `${NL.pretty(k.root)} ${k.minor ? "minor" : "major"}`;
-    const acc = k.count ? `<span>${NL.esc(`${k.count}${k.type === "sharps" ? "♯" : "♭"} · ${k.accidentals.map(NL.pretty).join(" ")}`)}</span>` : ""; // no sharps or flats: nothing to say
-    box.innerHTML = NL.keySignatureImg(k.root, k.minor).replace(/ contenteditable="false"/, "") + `<div class="sk-t"><span>Key signature</span><b>${NL.esc(key)}</b>${acc}</div>`;
+    const acc = k.count ? `<span>${k.count} ${k.count === 1 ? k.type.slice(0, -1) : k.type}</span>` : ""; // "3 sharps"; nothing when there are none
+    box.innerHTML = NL.keySignatureImg(k.root, k.minor).replace(/ contenteditable="false"/, "") + `<div class="sk-t"><b>${NL.esc(key)}</b><span class="sk-n">${NL.esc(NL.keyNotes(k.root, k.minor).map(NL.pretty).join(" "))}</span>${acc}</div>`;
     box.title = k.parent ? `${NL.pretty(info.notes[0].name)} ${scale.name} uses the key signature of ${key}` : `Key signature: ${key}`;
   }
   // hide or show the list on the left (Scales, Chords and Tabs); the window gets narrower without it
@@ -6456,9 +7148,9 @@
       out.push({ ...sh, fingers: sh.fingers || NL.autoFingers(sh.frets), mine });
     };
     add(chordShapesMap[key], true);
-    for (const sh of NL.parseChord(name) ? NL.chordShapes(name) : []) add(sh, false);
-    for (const sh of NL.parseChord(name) ? NL.chordVoicings(name, 12) : []) add(sh, false);
-    return out.slice(0, 14);
+    // the best-known shapes first (open, barre), then 3-note shapes, then other full shapes
+    for (const sh of NL.parseChord(name) ? NL.popularShapes(name, 18) : []) add(sh, false);
+    return out.slice(0, 18);
   }
   // what the search box asks for: a root (from "Am7", "F#", "Bb sus") and/or words ("minor", "sus")
   function chordQuery() {
@@ -6543,7 +7235,7 @@
                 asText
                   ? `<pre class="chtext">${NL.esc(NL.chordText(name, notesOpen() && chView.std ? withCapo(sh) : sh, shNames))}</pre>`
                   : NL.chordDiagramSvg(name, notesOpen() && chView.std ? withCapo(sh) : sh, { rootPc: NL.chordRootPc(name), width: 104, low: shLow })
-              }<span class="chlab">${sh.mine ? "Yours" : i === (shapes[0].mine ? 1 : 0) ? "Usual" : ""}</span>${chView.std ? `<button class="chpen" data-edit="${i}" title="Edit">${ICON.edit}</button>` : ""}</div>`
+              }<span class="chlab">${sh.mine ? "Yours" : NL.esc(sh.kind || (i === (shapes[0].mine ? 1 : 0) ? "Usual" : ""))}</span>${chView.std ? `<button class="chpen" data-edit="${i}" title="Edit">${ICON.edit}</button>` : ""}</div>`
           )
           .join("")
       : `<div class="none">No shape found for this chord.</div>`;
@@ -6903,15 +7595,6 @@
     const fmax = Math.min(24, Math.max(15, sh.hi + 1));
     const ghosts = NL.scalePatterns(STD().midi.slice().reverse(), info, "neck", fmax)[0].notes;
     $("cgNeck").innerHTML = neckSvg(STD(), info, { notes: sh.notes }, ghosts, cg.labels, fmax);
-    const keyName = `${NL.pretty(info.notes[0].name)} ${cg.minor ? "minor" : "major"}`;
-    const chordName = keyName;
-    $("cgInfo").innerHTML = "";
-    $("cgInfo").append(
-      el("span", "", `${chordName}, ${sh.name} shape: root on the ${["", "1st", "2nd", "3rd", "4th", "5th", "6th"][sh.rootString] || "?"} string, frets ${sh.lo}–${sh.hi}. Sits in scale pattern ${sh.pattern + 1} of ${keyName}.`)
-    );
-    const go = el("button", "", `See scale pattern ${sh.pattern + 1}`);
-    go.dataset.go = "pattern";
-    $("cgInfo").append(go);
   }
   $("cgBoxes").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-i]");
@@ -6925,13 +7608,6 @@
   $("cgLabels").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-v]");
     if (b) scSet({ caged: { ...CG(), labels: b.dataset.v } });
-  });
-  $("cgInfo").addEventListener("click", (e) => {
-    if (!e.target.closest('button[data-go="pattern"]')) return;
-    const cg = CG(), sh = cgShapes()[cg.shape];
-    const c = SC();
-    scSet({ tab: "scales", instr: "guitar", tuning: { ...c.tuning, guitar: "std" }, root: cg.root, scale: cg.minor ? "minor" : "major", views: [sh.pattern], per: 0, strings: null });
-    renderScaleList();
   });
   function insertCaged() {
     const cg = CG(), shapes = cgShapes();
@@ -7646,7 +8322,9 @@
     if (NL) NL.setCustomChords(chordShapesMap);
   };
   // a new page: just the video's title
-  const exampleSong = (title) => `# ${title}\n\n`;
+  // a new page: the title and a link to the video; the Key, Tuning and Capo lists add their lines under them
+  const exampleSong = (title, vid) => `# ${title}\n${vid ? `https://www.youtube.com/watch?v=${vid}\n` : ""}\n`;
+  const VIDEO_LINE_RE = /^\s*https?:\/\/(www\.|m\.)?(youtube\.com\/watch\?\S*v=|youtu\.be\/)\S+\s*$/i;
   // older pages: a ```song block or [chords] in the words are shown with the chords on their own line
   function asSongText(t) {
     if (!NL || !t) return t;
@@ -7806,6 +8484,12 @@
     const sideW = on ? (lastSideW = $("edSide").getBoundingClientRect().width) : lastSideW || 250;
     state.settings.songShapes = !on;
     renderShapesBtn();
+    if (notesMaxOn()) {
+      // maximized: the side just shows or hides; the size it goes back to stays the same
+      persist();
+      renderPreview();
+      return sizeInk();
+    }
     let W = on ? Math.max(420, r.width - sideW) : Math.min(r.width + sideW, innerWidth - 8);
     if (!on && r.left + W > innerWidth - 4) w.style.left = Math.max(4, innerWidth - 4 - W) + "px"; // keep it on screen
     if (sideW) {
@@ -7839,6 +8523,9 @@
     $("shTitle").textContent = name ? `Chord: ${NL.pretty(name)}` : "New Chord";
     $("shName").value = name;
     $("shReset").disabled = !chordShapesMap[NL.chordKey(name)];
+    $("shAlts").hidden = true;
+    $("shOther").textContent = "Other Shapes ▾";
+    $("shOther").setAttribute("aria-expanded", "false");
     renderShape();
     $("shapeModal").classList.add("show");
     setTimeout(() => $("shName").select(), 0);
@@ -7972,18 +8659,44 @@
   $("shCapoUp").onclick = () => sh && ((sh.capo = Math.min(12, (sh.capo || 0) + 1)), renderShape());
   $("shBaseDown").onclick = () => sh && ((sh.base = Math.max(1, shBase() - 1)), renderShape());
   $("shBaseUp").onclick = () => sh && ((sh.base = Math.min(20, shBase() + 1)), renderShape());
+  // Other Shapes: a row of the chord's most played shapes (open, barre, 3-note, …) to pick from
+  function renderShapeAlts() {
+    const box = $("shAlts");
+    if (box.hidden || !sh) return;
+    const name = NL.parseChord(sh.name) ? sh.name : sh.from;
+    const list = name ? NL.popularShapes(name, 18) : [];
+    const rootPc = NL.chordRootPc(name || "");
+    const cur = sh.frets.join(",");
+    box.innerHTML = list.length
+      ? list
+          .map((x, i) => {
+            const fr = x.frets.filter((f) => f != null && f > 0), hi = fr.length ? Math.max(...fr) : 1;
+            const lo = hi <= 4 ? 0 : Math.min(...fr);
+            return `<button class="sha${x.frets.join(",") === cur ? " on" : ""}" data-i="${i}" title="${NL.esc(x.kind)}">${chordBox({ frets: x.frets, lo, hi }, rootPc)}<span class="f">${NL.esc(fretsText(x.frets))}</span><small>${NL.esc(x.kind)}</small></button>`;
+          })
+          .join("")
+      : `<span class="none">No other shapes for this chord.</span>`;
+    box._list = list;
+  }
   $("shOther").onclick = () => {
     if (!sh) return;
-    const all = NL.chordShapes(sh.name);
-    if (!all.length) return;
-    sh.alt = (sh.alt + 1) % all.length;
-    const k = all.findIndex((x) => x.frets.join() === sh.frets.join());
-    const pick = all[k >= 0 ? (k + 1) % all.length : sh.alt];
+    const box = $("shAlts");
+    box.hidden = !box.hidden;
+    $("shOther").setAttribute("aria-expanded", String(!box.hidden));
+    $("shOther").textContent = box.hidden ? "Other Shapes ▾" : "Other Shapes ▴";
+    renderShapeAlts();
+  };
+  $("shAlts").addEventListener("click", (e) => {
+    const b = e.target.closest(".sha");
+    if (!b || !sh) return;
+    const pick = $("shAlts")._list[+b.dataset.i];
+    if (!pick) return;
     sh.frets = pick.frets.slice();
-    sh.fingers = (pick.fingers || [0, 0, 0, 0, 0, 0]).slice();
+    sh.fingers = (pick.fingers || NL.autoFingers(pick.frets)).slice();
     sh.base = null;
     renderShape();
-  };
+    renderShapeAlts();
+  });
   function saveChordShapes() {
     store.set("chordShapes", chordShapesMap);
     NL.setCustomChords(chordShapesMap);
@@ -8396,11 +9109,9 @@
   // ----- theme: System (follows your computer) / Day / Night -----
   const THEMES = ["system", "light", "dark"];
   const THEME_ICON = {
-    system:
-      '<svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><path d="M6 1.4 a4.6 4.6 0 0 1 0 9.2 z" fill="currentColor"/></svg>',
-    light:
-      '<svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><circle cx="6" cy="6" r="2.1"/><path d="M6 .8 v1.3 M6 9.9 v1.3 M.8 6 h1.3 M9.9 6 h1.3 M2.3 2.3 l.9 .9 M8.8 8.8 l.9 .9 M2.3 9.7 l.9 -.9 M8.8 3.2 l.9 -.9"/></svg>',
-    dark: '<svg class="hico" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M9.7 7.7 A4.3 4.3 0 1 1 4.3 2.3 A3.4 3.4 0 0 0 9.7 7.7 z"/></svg>',
+    system: ic("auto", 16).replace('<path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 3v18"/>', '<path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>'),
+    light: ic("sun", 16),
+    dark: ic("moon", 16),
   };
   const THEME_NAME = { system: "System", light: "Day", dark: "Night" };
   const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -8466,14 +9177,15 @@
       ${helpImg("help-saved.png", "Saved videos")}
       <ul>
         <li>The list button at the top shows your saved videos and their loops. The list next to the search box sorts them: My Order, Newest First, Oldest First, Name A–Z or Z–A.</li>
-        <li><b>Export</b> (the down arrow at the top) saves everything in one .gpyc file (Chrome asks where to save it and what to call it; the .gpyc ending is kept); <b>Import</b> (the up arrow) brings it back.</li>
+        <li><b>Export</b> (the down arrow at the top) saves everything in one .gpyc file (Chrome asks where to save it and what to call it; the .gpyc ending is kept). Saved files are named with the date and 24-hour time, e.g. “Song 2026-11-28 1430.txt”; <b>Import</b> (the up arrow) brings it back and only shows .gpyc files.</li>
+        <li><b>PDF · EPUB · Text</b> at the bottom of Saved Videos saves or prints your videos with their pages, loops, chord shapes and links: all in <b>One File</b>, or <b>One per Video</b> (EPUB and text files go into a folder you pick; for PDF a print window opens for each video). If you've searched, only the videos the list shows are included. <b>Lyrics Only</b> works here too.</li>
         <li>The list next to <b>Save Loop</b> shows the video’s name and its loops. ✎ renames the video: type the name, then press Enter or click the disk to save it (an unsaved video is saved with that name). When the video or its first loop isn’t saved yet, the list has a <b>Save</b> button.</li>
         <li>A video is only saved when you save it. The disk left of the video’s name saves it (saving a loop saves it too). Once it’s saved, the disk turns into a bin: click it twice to delete the video with its loops, page and links. Writing in the <b>Editor</b> or adding a link also saves the video, so your work isn’t lost.</li>
       </ul>
 
       <h3>Editor</h3>
       <ul>
-        <li><b>Editor</b> (or ${k("N")}) opens a page for the video. A new page starts with the video’s title as a heading (H1), with the cursor on the line under it. Put the chords on the line above the words. It saves as you type.</li>
+        <li><b>Editor</b> (or ${k("N")}) opens a page for the video. A new page starts with the video’s title as a heading (H1) and a link to the video under it (Ctrl/⌘-click opens it), with the cursor on the line below. The <b>Key</b>, <b>Tuning</b> and <b>Capo</b> lists in the toolbar show their names until you pick one; picking adds a “Key: …”, “Tuning: …” or “Capo: …” line under the title and link, in the order you pick them (Capo has <b>No Capo</b>). <b>Guess → Key</b> fills in the key too. Put the chords on the line above the words. It saves as you type.</li>
         <li>The top row formats text: font, size, headings, <b>bold</b>, <i>italic</i>, superscript, subscript, text colour, highlight colours, lists, links and tables. With text selected, only that text changes. Font and size with nothing selected change the whole page. The formatting shows as you type. The styles menu also has <b>Upper Case</b> and <b>Lower Case</b> for the selection, or the whole page when nothing is selected (chord lines are left alone). <b>Text Colour</b> with nothing selected colours the whole page; <b>Default Colour</b> takes it off.</li>
         <li><b>＋ → Picture</b> adds an image; you can also paste or drop one into the page. Backspace after it removes it.</li>
         <li>The squiggle button lets you draw on the page with a pencil, pen, old ink pen, marker or chalk, in any colour and size. Smear softens what’s under it; the eraser removes a line. <b>Done</b>, or clicking the chosen tool again, goes back to typing.</li>
@@ -8481,19 +9193,23 @@
         <li>The <b>Chord Library</b> on the right shows the song’s chords. The side-panel button just right of <b>＋</b> (Show / Hide Chord Shapes) shows or hides that whole side; hiding it makes the editor window narrower so more of the video shows, and showing it widens it again. Type in <b>Add a Chord</b> to add others that aren’t in the words yet (All · Library · Mine filters both the choices and the chords already in the library; Mine is your own chords. Chords already in the library aren’t offered again); × removes one. They move with the arrows and go into the PDF. Click a chord shape to change it: click a fret to add a finger, click again to number it, and once more to remove it.</li>
         <li><b>Tabs</b>: click a string and type the fret. Name a tab and <b>Save</b> it to keep it for every video; pick it again from the list, change it or <b>Delete</b> it. <b>Save</b> turns on once the tab has a name and something changed. <b>New Tab</b> starts an empty one; <b>Export</b> makes a PDF, prints it or saves it as a text file; <b>Close</b> leaves without adding anything. Frets go from 0 to 24. <b>Capo</b> shows where the capo sits beside the strings; click string names to leave some strings out (a partial capo). <b>Show</b>: Finger Position (frets), Notes, or both. <b>Insert Tab into Editor</b> adds it with its name and capo.</li>
         <li><b>Guess → Lyrics</b> reads the lyrics from the video’s closed captions or subtitles and adds them at the cursor, one verse after another. Lyrics in capitals are turned into lower case (with a capital at the start of each line). <b>Include Timestamps</b> puts a time like [0:12] at the start of each verse; it’s off unless you turn it on. It checks first: if the video has captions, finding the lyrics is likely; if it has none, it says so. Captions written by people are used first. It’s not perfect: check the words.</li>
-        <li><b>Guess → Key</b> looks at the chords in the page and names the likeliest key, its relative key, other possible keys and, with a capo, the key it sounds in. <b>Insert Key</b> puts a “Key: G Major” line under the title, and <b>Scales</b> then opens in that key. A key line near the top shows the start of a score beside it: the treble clef with the key’s sharps or flats (also in the PDF).</li>
+        <li><b>Guess → Key</b> looks at the chords in the page and names the likeliest key, its relative key, other possible keys and, with a capo, the key it sounds in. <b>Insert Key</b> puts a “Key: G Major” line under the title, and <b>Scales</b> then opens in that key. A key line near the top shows the key’s seven notes after it, in the chords’ font and size, e.g. “Key: F Major   F G A B♭ C D E” (also in the PDF and EPUB). The notes aren’t part of what you type, so they update by themselves.</li>
         <li><b>Capo</b> (next to the arrows) puts a “Capo 3” line under the title; the chord shapes, the scales and the PDF follow it. Chord shapes show the capo the usual way: a bar in place of the nut with its fret beside it (“3fr”), and the chord shape is played from the capo. With no capo line it shows <b>No Capo</b>.</li>
         <li>Point at a chord in the page for a moment and its fingering pops up (with the capo, if there is one).</li>
+        <li>The square button left of × at the top <b>maximizes</b> the editor to fill the window (double-clicking the title bar does the same); click it again to restore its size and place.</li>
+        <li><b>Guess → BPM</b> listens to the video for a few seconds and adds a “BPM: 120” line under the title.</li>
+        <li><b>Lyrics Only</b> (the button left of the Chord Shapes button) turns on and off. When it’s on, the page shows just the title, the video’s link, the key, section names and the words, and you can still edit the words. The chord lines, chords in the words, tabs, capo and tuning lines, loops, pictures, drawings and the key’s notes stay in the page, just hidden.</li>
+        <li>When you edit a chord’s fingering (✎), <b>Other Shapes</b> shows the chord’s most played shapes, 3-note ones included; click one to use it.</li>
         <li><b>Loops</b> adds one of your loops to the page. <b>Links</b> keeps links to scores, tabs and lessons (also the link button next to Tabs on the main panel). Click a link’s name or its full address to open it in its own window.</li>
         <li>Ctrl+click (⌘+click on a Mac) a loop, a time or a web address in the page to use it.</li>
-        <li>At the bottom: <b>Export</b> (a text file with plain words and no formatting, a PDF or print, with or without chords and links) and <b>Close</b> (or × at the top). The PDF keeps the colours, highlights and drawings.</li>
+        <li>At the bottom: <b>Export</b> (a text file with plain words and no formatting, a PDF or print, or an EPUB e-book, with or without chords and links). <b>Lyrics Only</b> keeps just the title, the video’s link, the key, section names ([Verse] …) and the words: no chord lines, tabs, capo or tuning lines, loops or pictures and <b>Close</b> (or × at the top). The PDF keeps the colours, highlights and drawings.</li>
       </ul>
 
       <h3>Chords, Scales, and Tabs</h3>
       <ul>
-        <li><b>Scales</b>: 51 scales for guitar (6 or 7 strings) or bass (4 or 5 strings), in any key and tuning (Standard & Drop, Open and more). Click a string’s letter beside the fretboard to tune that string; the tab follows. In the tab each pattern starts its own line, three measures to a line. Red dots are the root. The key signature the scale is written in shows to the right of the pattern rows (a mode uses its parent key: D Dorian is written like C major). The button left of the Chords tab hides the list on the left (on Chords, Scales and Tabs), which makes the window narrower; click it again to bring the list back.</li>
+        <li><b>Scales</b>: 51 scales for guitar (6 or 7 strings) or bass (4 or 5 strings), in any key and tuning (Standard & Drop, Open and more). Click a string’s letter beside the fretboard to tune that string; the tab follows. The five patterns together cover the neck from the open strings to fret 12 (above that they repeat). In the tab each pattern starts its own line, three measures to a line. Red dots are the root. The key signature the scale is written in shows to the right of the pattern rows (a mode uses its parent key: D Dorian is written like C major), with the key’s notes under its name. The button left of the Chords tab hides the list on the left (on Chords, Scales and Tabs), which makes the window narrower; click it again to bring the list back.</li>
         <li><b>Customize Scale</b> shows every note of the chosen scale on the neck. Click a note to turn it on or off, or a string name for the whole string; <b>Reset</b> goes back to what was showing. Name it and save it: it’s in the list under My Scales, in any key (All · Library · Mine filters the list). Library scales are never changed. ✎ edits or deletes it.</li>
-        <li><b>Chords</b>: every chord type (major to 13ths) in any key, with several shapes to play each, on guitar, 7-string guitar or bass (the list next to Root). <b>Diagrams</b> or <b>Text</b> shows the fingerings as pictures or in letters. Type a chord (Am7, Gsus4 …) in the search box to find it. ✎ on a shape changes it and makes it the one your songs show. <b>Customize Chord</b> starts from the chosen shape: change it, give it a one-word name, and use that name in your songs. It starts with the name “Am7__Custom” (for an Am7), keeps the red roots of the chord it came from, and goes into the chord library under My Chords; your song is not changed. All · Library · Mine filters the list. Library chords are never changed.</li>
+        <li><b>Chords</b>: every chord type (major to 13ths) in any key, with several shapes to play each (the best known first: open, barre, then 3-note shapes, each labelled), on guitar, 7-string guitar or bass (the list next to Root). <b>Diagrams</b> or <b>Text</b> shows the fingerings as pictures or in letters. Type a chord (Am7, Gsus4 …) in the search box to find it. ✎ on a shape changes it and makes it the one your songs show. <b>Customize Chord</b> starts from the chosen shape: change it, give it a one-word name, and use that name in your songs. It starts with the name “Am7__Custom” (for an Am7), keeps the red roots of the chord it came from, and goes into the chord library under My Chords; your song is not changed. All · Library · Mine filters the list. Library chords are never changed.</li>
         <li><b>Tabs</b> (after Scales; CAGED and Circle of Fifths come next): every tab you saved, for any video. With none saved yet, Tabs goes straight to a new tab. Pick one to see it; <b>Edit</b>, <b>Delete</b>, <b>New Tab</b>, <b>Export</b>, or <b>Insert into Editor</b>.</li>
         <li><b>CAGED</b>: the five shapes of a chord. <b>Circle of Fifths</b>: keys and their chords.</li>
         <li><b>Insert into Editor ▾</b> adds what you see to the page at the cursor (at the end of the page if you haven’t clicked in it, or if the editor isn’t open: it opens this video’s page), <b>As Text</b> (tab, chord name, key) or <b>As Image</b> (a picture of the fretboard, chord shape, tab, CAGED neck or circle). <b>Export</b> makes a PDF, prints it, or saves a text file with the chord shapes and the fretboard drawn in letters.</li>

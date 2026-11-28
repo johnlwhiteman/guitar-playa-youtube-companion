@@ -851,14 +851,8 @@
     const inScale = (p) => pcs.has(((p % 12) + 12) % 12);
     const low = midiLow[0];
     const fretOf = (pc) => (((pc - low) % 12) + 12) % 12;
-    const rootF = fretOf(info.rootPc);
-    const startFret = (n) => {
-      let f = fretOf(n.pc);
-      // patterns go up the neck in order (5 above 4); one only drops an octave when it would run off the neck
-      if (f < rootF) f += 12;
-      if (f + 4 > maxFret && f >= 12) f -= 12;
-      return f;
-    };
+    // every pattern starts within the first 12 frets, so the five cover frets 0–12 (and repeat from 12 up)
+    const startFret = (n) => fretOf(n.pc);
     const mk = (s, f) => ({ s, f, p: midiLow[s] + f });
     if (system === "open") {
       // open position: every note of the scale from the open strings up to the 4th fret
@@ -1095,13 +1089,16 @@
   const TREBLE_CLEF =
     '<path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8.6 44.5 C10.8 46 13.4 44.6 12.9 41.6 L10.2 4.6 C9.9 1.2 12.6 -0.6 13.8 1.6 C15.4 4.6 11.6 10 8.4 13.6 C4.6 17.8 2.4 21.6 2.6 26.6 C2.9 32.4 7.6 35.4 12.2 34.4 C16.4 33.4 17.4 27.6 14 25.6 C11.2 24 7.8 25.8 8.2 29 C8.4 30.6 9.6 31.4 10.8 31.3"/>';
   // a small picture (SVG text) of the staff's beginning; `color` is the ink
-  function keySignatureSvg(root, minor, color = "#222") {
+  function keySignatureSvg(root, minor, color = "#222", withNotes = false) {
     const sig = keySignature(root, minor);
     const g = 3, top = 12, x0 = 24, dx = 7.5;
-    const W = x0 + sig.count * dx + 14, H = 50;
+    const staffW = x0 + sig.count * dx + 14, H = 50;
+    // the key's seven notes to the right of the staff (the editor shows them this way)
+    const notes = withNotes ? keyNotes(root, minor).map(pretty).join("  ") : "";
+    const W = staffW + (notes ? 12 + notes.length * 8.4 : 0);
     const f = (x) => +x.toFixed(2);
     const o = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><g stroke="${color}" fill="none">`];
-    for (let i = 0; i < 5; i++) o.push(`<line x1="0" x2="${W}" y1="${top + i * 2 * g}" y2="${top + i * 2 * g}" stroke-width=".8"/>`);
+    for (let i = 0; i < 5; i++) o.push(`<line x1="0" x2="${staffW}" y1="${top + i * 2 * g}" y2="${top + i * 2 * g}" stroke-width=".8"/>`);
     o.push(`<line x1=".4" x2=".4" y1="${top}" y2="${top + 8 * g}" stroke-width=".8"/>`);
     o.push(`<g transform="translate(3 ${top - 12})">${TREBLE_CLEF}<circle cx="8.4" cy="43.4" r="2.2" fill="${color}" stroke="none"/></g>`);
     for (let i = 0; i < sig.count; i++) {
@@ -1116,7 +1113,9 @@
           `<path d="M${x - 2} ${y - 9} V${y + 3} C${x + 1} ${y + 1} ${x + 4} ${y - 1} ${x + 3} ${f(y - 2.6)} C${x + 2} ${y - 4} ${f(x - 0.5)} ${f(y - 2.5)} ${x - 2} ${f(y - 0.8)}" stroke-width="1.1" stroke-linejoin="round"/>`
         );
     }
-    o.push("</g></svg>");
+    o.push("</g>");
+    if (notes) o.push(`<text x="${staffW + 12}" y="${top + 4 * g + 5}" fill="${color}" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="600">${esc(notes)}</text>`);
+    o.push("</svg>");
     return o.join("");
   }
   // the key signature a scale is written in: a mode uses its parent major key (D Dorian → C major);
@@ -1141,15 +1140,32 @@
     }
     const semis = new Set(info.notes.map((n) => n.semi));
     const minor = semis.has(3) && !semis.has(4);
-    const r = (minor ? KEY_SIG.min : KEY_SIG.maj)[root] != null ? root : ROOTS.find((x) => parseNote(x).pc === info.rootPc) || "C";
+    let r = (minor ? KEY_SIG.min : KEY_SIG.maj)[root] != null ? root : ROOTS.find((x) => parseNote(x).pc === info.rootPc) || "C";
+    // keys that would need double sharps or flats are named as the key that sounds the same
+    r = (minor ? { Db: "C#", Gb: "F#" } : { "D#": "Eb", "G#": "Ab", "A#": "Bb" })[r] || r;
     return { root: r, minor, parent: false, ...keySignature(r, minor) };
   }
+  // the seven notes of a major or (natural) minor key, spelled for that key: F major → F G A Bb C D E
+  function keyNotes(root, minor) {
+    try {
+      return keyInfo(root, minor).info.notes.map((n) => n.name);
+    } catch (e) {
+      return [];
+    }
+  }
+  // the key's seven notes after "Key: C Major" in the editor: text drawn by CSS from data-notes, in the
+  // chords' font and size (it's not part of the page's text, so the editor's text positions don't change)
+  function keyNotesSpan(root, minor) {
+    const notes = keyNotes(root, minor).map(pretty);
+    if (!notes.length) return "";
+    return `<span class="keynotes" data-notes="${esc(notes.join(" "))}" title="${esc(`Notes in ${pretty(root)} ${minor ? "minor" : "major"}`)}" contenteditable="false"></span>`;
+  }
   // the same as an <img> (it adds no text, so the editor's text positions don't change)
-  function keySignatureImg(root, minor) {
+  function keySignatureImg(root, minor, withNotes = false) {
     const sig = keySignature(root, minor);
     const what = sig.count ? `${sig.count} ${sig.count === 1 ? sig.type.slice(0, -1) : sig.type} (${sig.accidentals.map(pretty).join(" ")})` : "no sharps or flats";
-    const label = `Key signature: ${pretty(root)} ${minor ? "minor" : "major"}, ${what}`;
-    const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(keySignatureSvg(root, minor));
+    const label = `Key signature: ${pretty(root)} ${minor ? "minor" : "major"}, ${what}. Notes: ${keyNotes(root, minor).map(pretty).join(" ")}`;
+    const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(keySignatureSvg(root, minor, "#222", withNotes));
     return `<img class="keysig" src="${src}" alt="${esc(label)}" title="${esc(label)}" contenteditable="false" draggable="false">`;
   }
 
@@ -1291,6 +1307,85 @@
       const k = s.frets.join(",");
       return !seen.has(k) && seen.add(k);
     });
+  }
+  // ---------- the most played shapes of a chord, best known first, with 3-note shapes ----------
+  // open chord, the two barre shapes, 3-note triads on the top and middle strings, 3-note "shell" shapes
+  // (root, 3rd, 7th) for 7th chords, then other full shapes. Each has a `kind` to show under it.
+  function popularShapes(name, max = 16) {
+    const c = parseChord(name);
+    const t = c && chordType(c.suffix);
+    if (!c) return [];
+    const rpc = parseNote(c.root).pc;
+    const out = [], seen = new Set();
+    const add = (frets, fingers, kind) => {
+      const k = frets.join(",");
+      if (seen.has(k) || out.length >= max) return;
+      seen.add(k);
+      out.push({ frets: frets.slice(), fingers: fingers ? fingers.slice() : autoFingers(frets), kind });
+    };
+    // open and barre shapes (the chord's usual shapes)
+    const nNotes = (fr) => `${fr.filter((f) => f != null).length} notes`;
+    if (!t || c.bass) {
+      chordShapes(name).forEach((sh) => add(sh.frets, sh.fingers, nNotes(sh.frets)));
+      chordVoicings(name, 10).forEach((v) => add(v.frets, v.fingers, nNotes(v.frets)));
+      return out;
+    }
+    const base = chordShapes(name);
+    base.forEach((sh) => {
+      const fr = sh.frets.filter((f) => f != null);
+      const opens = sh.frets.some((f) => f === 0);
+      const low = sh.frets.findIndex((f) => f != null);
+      const kind = opens && Math.max(...fr) <= 4 ? "Open" : low === 0 ? "Barre, 6th string" : low === 1 ? "Barre, 5th string" : "Shape";
+      add(sh.frets, sh.fingers, kind);
+    });
+    const tone = (iv) => (rpc + iv) % 12;
+    const iv = t.iv.map((x) => x % 12);
+    const third = iv.find((x) => x === 3 || x === 4) ?? iv.find((x) => x === 2 || x === 5);
+    // 3-note shapes: every inversion of the triad on three neighbouring strings, near the nut first
+    const three = (strings, want, rootLow, kind, perSet = 3) => {
+      const found = [];
+      for (let lo = 0; lo <= 12; lo++) {
+        const opts = strings.map((s) => {
+          const o = [];
+          for (let f = lo; f <= lo + 3; f++) if (want.has((STD_LOW[s] + f) % 12)) o.push(f);
+          return o;
+        });
+        const walk = (i, cur) => {
+          if (i === strings.length) {
+            const pcs = new Set(cur.map((f, k) => (STD_LOW[strings[k]] + f) % 12));
+            if (pcs.size !== want.size) return;
+            if (rootLow && (STD_LOW[strings[0]] + cur[0]) % 12 !== rpc) return;
+            const fr = cur.filter((f) => f > 0);
+            if (fr.length && Math.max(...fr) - Math.min(...fr) > 3) return;
+            const frets = [null, null, null, null, null, null];
+            strings.forEach((s, k) => (frets[s] = cur[k]));
+            found.push({ frets, low: fr.length ? Math.min(...fr) : 0, bass: (STD_LOW[strings[0]] + cur[0]) % 12 });
+            return;
+          }
+          for (const f of opts[i]) walk(i + 1, [...cur, f]);
+        };
+        walk(0, []);
+      }
+      // one of each inversion (by its lowest note), lowest on the neck first
+      const byBass = new Map();
+      found.sort((a, b) => a.low - b.low).forEach((x) => !byBass.has(x.bass) && byBass.set(x.bass, x));
+      [...byBass.values()].sort((a, b) => a.low - b.low).slice(0, perSet).forEach((x) => add(x.frets, null, kind));
+    };
+    if (iv.length === 3) {
+      const want = new Set(iv.map(tone));
+      three([3, 4, 5], want, false, "3 notes, top strings");
+      three([2, 3, 4], want, false, "3 notes, middle strings");
+    } else if (iv.length >= 4 && third != null) {
+      const top = iv.find((x) => x >= 9 && x <= 11) ?? iv.find((x) => x !== 0 && x !== 7 && x !== third);
+      if (top != null) {
+        const want = new Set([0, third, top].map(tone));
+        three([0, 2, 3], want, true, "3 notes, 6th string root", 2);
+        three([1, 3, 4], want, true, "3 notes, 5th string root", 2);
+      }
+    }
+    // then other full shapes up the neck
+    chordVoicings(name, 10).forEach((v) => add(v.frets, v.fingers, nNotes(v.frets)));
+    return out;
   }
   // ---------- the chord library: every chord type, its notes, and playable shapes found on the neck ----------
   // semitones above the root; "need" = the notes a shape must have (the 5th, and the 9th/11th under a 13th, can be left out)
@@ -1889,22 +1984,39 @@
     const hidden = [];
     const lines = String(text).split("\n");
     let pos = 0, fence = false;
-    let keyShown = false;
+    let keyShown = false, prevHidden = false;
+    const last = lines.length - 1;
     const html = lines
       .map((line, idx) => {
-        const out = liveLine(line);
-        // "Key: G Major" near the top: the key signature drawn after it
+        const inFence = fence;
+        let out = liveLine(line);
+        // "Key: G Major" near the top: the key's notes after it
         if (!keyShown && !fence && idx < 8) {
           const k = parseKeyLine(line);
           if (k) {
             keyShown = true;
-            return out.replace(/<\/span>$/, keySignatureImg(k.root, k.minor) + "</span>");
+            out = out.replace(/<\/span>$/, keyNotesSpan(k.root, k.minor) + "</span>");
           }
         }
-        return out;
+        const nl = idx < last ? "\n" : "";
+        // lines Lyrics Only hides: wrapped with their line break, so hiding them leaves no gap (the text is the same)
+        // (a blank line right after a hidden one hides too, so no double gaps)
+        const hide = notLyrics(line, idx, inFence) || (!line.trim() && prevHidden);
+        prevHidden = hide;
+        return hide ? `<span class="nly">${out}${nl}</span>` : out + nl;
       })
-      .join("\n");
+      .join("");
     return { html, hidden };
+    function notLyrics(line, idx, inFence) {
+      if (inFence || /^\s*```/.test(line)) return true;
+      if (/^\s*!\[[^\]\n]*\]\(img:/.test(line)) return true;
+      if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) return true;
+      if (/^\s*▶\s*Loop:/.test(line)) return true;
+      if (idx > 0 && idx < 10 && (/^\s*capo\b/i.test(line) || /^\s*tuning\s*:/i.test(line) || /^\s*(?:bpm|tempo)\s*:/i.test(line))) return true;
+      if (!line.trim()) return false;
+      if (isSectionLine(line)) return false;
+      return isTabLine(line) || isChordLine(line);
+    }
     function liveLine(line) {
         const base = pos;
         pos += line.length + 1;
@@ -1954,9 +2066,22 @@
           hidden.push([base + i, base + i + n, true]);
           return ln("li", esc(m[1]) + `<span class="bul dot">${esc(m[2])}</span>` + liveInline(line.slice(i + n), base + i + n, hidden));
         }
-        return ln("", liveInline(line, base, hidden));
+        return ln("", inlineChordSpans(liveInline(line, base, hidden)));
     }
   }
+  // is this line one Lyrics Only hides? (lines: the page's lines; i: which one)
+  function lyricsHides(lines, i) {
+    let fence = false;
+    for (let k = 0; k < i; k++) if (/^\s*```/.test(lines[k])) fence = !fence;
+    const line = lines[i] || "";
+    if (fence || /^\s*```/.test(line) || /^\s*!\[[^\]\n]*\]\(img:/.test(line) || /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line) || /^\s*▶\s*Loop:/.test(line)) return true;
+    if (i > 0 && i < 10 && (/^\s*capo\b/i.test(line) || /^\s*tuning\s*:/i.test(line) || /^\s*(?:bpm|tempo)\s*:/i.test(line))) return true;
+    if (!line.trim() || isSectionLine(line)) return false;
+    return isTabLine(line) || isChordLine(line);
+  }
+  // [C] inside a line of words, in its own span (same text) so Lyrics Only can hide it
+  const inlineChordSpans = (html) =>
+    html.replace(/(<[^>]*>)|\[([^\]\s<>]{1,12})\]/g, (m, tag, c) => (tag ? tag : isChord(c.replace(/&amp;/g, "&")) ? `<span class="ich">${m}</span>` : m));
   root.__ygcNotesLib = {
     CHORD_TYPES,
     chordInfo,
@@ -1964,6 +2089,7 @@
     autoFingers,
     setCustomScales,
     liveMarkup,
+    lyricsHides,
     parseSpanStyle,
     spanSpec,
     parseChord,
@@ -1993,7 +2119,10 @@
     keySignature,
     keySignatureSvg,
     keySignatureImg,
+    keyNotesSpan,
     scaleKeySignature,
+    keyNotes,
+    popularShapes,
     tabSystems,
     parseKeyLine,
     diatonicChords,
